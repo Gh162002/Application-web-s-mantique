@@ -1,0 +1,831 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/edupath/ontologies/2026/EduPath"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/edupath/ontologies/2026/EduPath">
+    <Prefix name="" IRI="http://www.semanticweb.org/edupath/ontologies/2026/EduPath#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#Apprenant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Article"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Certification"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Competence"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Cours"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CoursPratique"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CoursTheorique"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Enseignant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Evaluation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Examen"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Formation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#FormationProfessionnelle"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#FormationUniversitaire"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Livre"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ModuleFormation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ObjectifPedagogique"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ParcoursApprentissage"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Personne"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Prerequis"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Programme"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Projet"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RessourcePedagogique"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Video"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#aPourEvaluation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#aPourObjectif"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#aPourPrerequis"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#contientCours"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#contientModule"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#contientProgramme"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#delivreCertification"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#developpeCompetence"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#enseigne"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#estPrerequisDe"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#faitPartieDe"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#inclutCours"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#inclutCoursModule"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#possedeCompetence"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#precede"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#suitFormation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#utiliseRessource"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#codeCours"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#dateDebut"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#description"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#descriptionCompetence"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#duree"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#email"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#niveau"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#niveauCompetence"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nom"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#titre"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Algorithmique"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#AlgorithmiqueCompetence"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ApprendrePython"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#CertificationPython"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#GenieInformatique"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Ghada"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#MachineLearning"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#MachineLearningCompetence"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ModuleProgrammation"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ParcoursDataScience"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PrerequisAlgorithmique"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Professeur1"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ProgrammationPython"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ProgrammeGenieInformatique"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#TravailEquipe"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Python"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#Apprenant"/>
+        <Class IRI="#Personne"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Apprenant"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#possedeCompetence"/>
+            <Class IRI="#Competence"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Article"/>
+        <Class IRI="#RessourcePedagogique"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cours"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#developpeCompetence"/>
+            <Class IRI="#Competence"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CoursPratique"/>
+        <Class IRI="#Cours"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CoursTheorique"/>
+        <Class IRI="#Cours"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Enseignant"/>
+        <Class IRI="#Personne"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Examen"/>
+        <Class IRI="#Evaluation"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Formation"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#contientProgramme"/>
+            <Class IRI="#Programme"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FormationProfessionnelle"/>
+        <Class IRI="#Formation"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FormationUniversitaire"/>
+        <Class IRI="#Formation"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Livre"/>
+        <Class IRI="#RessourcePedagogique"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ParcoursApprentissage"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#inclutCours"/>
+            <Class IRI="#Cours"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Programme"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#contientCours"/>
+            <Class IRI="#Cours"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Projet"/>
+        <Class IRI="#Evaluation"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Video"/>
+        <Class IRI="#RessourcePedagogique"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="#CoursPratique"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ObjectifPedagogique"/>
+        <NamedIndividual IRI="#ApprendrePython"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Certification"/>
+        <NamedIndividual IRI="#CertificationPython"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#FormationUniversitaire"/>
+        <NamedIndividual IRI="#GenieInformatique"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Apprenant"/>
+        <NamedIndividual IRI="#Ghada"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CoursPratique"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ModuleFormation"/>
+        <NamedIndividual IRI="#ModuleProgrammation"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ParcoursApprentissage"/>
+        <NamedIndividual IRI="#ParcoursDataScience"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Prerequis"/>
+        <NamedIndividual IRI="#PrerequisAlgorithmique"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Enseignant"/>
+        <NamedIndividual IRI="#Professeur1"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Programme"/>
+        <NamedIndividual IRI="#ProgrammeGenieInformatique"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#CoursTheorique"/>
+        <NamedIndividual IRI="#Python"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#developpeCompetence"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+        <NamedIndividual IRI="#AlgorithmiqueCompetence"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contientModule"/>
+        <NamedIndividual IRI="#GenieInformatique"/>
+        <NamedIndividual IRI="#ModuleProgrammation"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contientProgramme"/>
+        <NamedIndividual IRI="#GenieInformatique"/>
+        <NamedIndividual IRI="#ProgrammeGenieInformatique"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#delivreCertification"/>
+        <NamedIndividual IRI="#GenieInformatique"/>
+        <NamedIndividual IRI="#CertificationPython"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#possedeCompetence"/>
+        <NamedIndividual IRI="#Ghada"/>
+        <NamedIndividual IRI="#ProgrammationPython"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#suitFormation"/>
+        <NamedIndividual IRI="#Ghada"/>
+        <NamedIndividual IRI="#GenieInformatique"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#aPourPrerequis"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+        <NamedIndividual IRI="#AlgorithmiqueCompetence"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#aPourPrerequis"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+        <NamedIndividual IRI="#ProgrammationPython"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#developpeCompetence"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+        <NamedIndividual IRI="#MachineLearningCompetence"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#inclutCours"/>
+        <NamedIndividual IRI="#ParcoursDataScience"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#inclutCours"/>
+        <NamedIndividual IRI="#ParcoursDataScience"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#enseigne"/>
+        <NamedIndividual IRI="#Professeur1"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#enseigne"/>
+        <NamedIndividual IRI="#Professeur1"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contientCours"/>
+        <NamedIndividual IRI="#ProgrammeGenieInformatique"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contientCours"/>
+        <NamedIndividual IRI="#ProgrammeGenieInformatique"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#aPourObjectif"/>
+        <NamedIndividual IRI="#Python"/>
+        <NamedIndividual IRI="#ApprendrePython"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#developpeCompetence"/>
+        <NamedIndividual IRI="#Python"/>
+        <NamedIndividual IRI="#ProgrammationPython"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#precede"/>
+        <NamedIndividual IRI="#Python"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#codeCours"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+        <Literal>ALGO001</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#duree"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">45</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#niveau"/>
+        <NamedIndividual IRI="#Algorithmique"/>
+        <Literal>Intermédiaire</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#email"/>
+        <NamedIndividual IRI="#Ghada"/>
+        <Literal>ghada.mahmoud@esprit.tn</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nom"/>
+        <NamedIndividual IRI="#Ghada"/>
+        <Literal>Ghada</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#codeCours"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+        <Literal>ML001</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#duree"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">50</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#niveau"/>
+        <NamedIndividual IRI="#MachineLearning"/>
+        <Literal>Avancé</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#email"/>
+        <NamedIndividual IRI="#Professeur1"/>
+        <Literal>Professeur1@esprit.tn</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nom"/>
+        <NamedIndividual IRI="#Professeur1"/>
+        <Literal>Professeur1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#codeCours"/>
+        <NamedIndividual IRI="#Python"/>
+        <Literal>PY001</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#duree"/>
+        <NamedIndividual IRI="#Python"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">40</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#niveau"/>
+        <NamedIndividual IRI="#Python"/>
+        <Literal>Débutant</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#aPourEvaluation"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#aPourObjectif"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#aPourPrerequis"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#contientCours"/>
+        <Class IRI="#Programme"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#contientModule"/>
+        <Class IRI="#Formation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#contientProgramme"/>
+        <Class IRI="#Formation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#delivreCertification"/>
+        <Class IRI="#Formation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#developpeCompetence"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#enseigne"/>
+        <Class IRI="#Enseignant"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#estPrerequisDe"/>
+        <Class IRI="#Prerequis"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#faitPartieDe"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#inclutCours"/>
+        <Class IRI="#ParcoursApprentissage"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#inclutCoursModule"/>
+        <Class IRI="#ModuleFormation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#possedeCompetence"/>
+        <Class IRI="#Apprenant"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#precede"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#suitFormation"/>
+        <Class IRI="#Apprenant"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#utiliseRessource"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#aPourEvaluation"/>
+        <Class IRI="#Evaluation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#aPourObjectif"/>
+        <Class IRI="#ObjectifPedagogique"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#aPourPrerequis"/>
+        <Class IRI="#Competence"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#contientCours"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#contientModule"/>
+        <Class IRI="#ModuleFormation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#contientProgramme"/>
+        <Class IRI="#Programme"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#delivreCertification"/>
+        <Class IRI="#Certification"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#developpeCompetence"/>
+        <Class IRI="#Competence"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enseigne"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#estPrerequisDe"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#faitPartieDe"/>
+        <Class IRI="#ParcoursApprentissage"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#inclutCours"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#inclutCoursModule"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#possedeCompetence"/>
+        <Class IRI="#Competence"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#precede"/>
+        <Class IRI="#Cours"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#suitFormation"/>
+        <Class IRI="#Formation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#utiliseRessource"/>
+        <Class IRI="#RessourcePedagogique"/>
+    </ObjectPropertyRange>
+    <DataPropertyDomain>
+        <DataProperty IRI="#codeCours"/>
+        <Class IRI="#Cours"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#dateDebut"/>
+        <Class IRI="#Formation"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#description"/>
+        <Class IRI="#Formation"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#descriptionCompetence"/>
+        <Class IRI="#Competence"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#duree"/>
+        <Class IRI="#Cours"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#email"/>
+        <Class IRI="#Personne"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#niveau"/>
+        <Class IRI="#Cours"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#niveauCompetence"/>
+        <Class IRI="#Competence"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nom"/>
+        <Class IRI="#Personne"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#codeCours"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#dateDebut"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#description"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#descriptionCompetence"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#duree"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#email"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#niveau"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#niveauCompetence"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nom"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#titre"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <Declaration><Class IRI="#CoursAvance"/></Declaration>
+    <Declaration><Class IRI="#CoursDebutant"/></Declaration>
+    <Declaration><Class IRI="#CoursAvecPrerequis"/></Declaration>
+    <Declaration><Class IRI="#FormationCertifiante"/></Declaration>
+    <Declaration><ObjectProperty IRI="#inclut"/></Declaration>
+    <Declaration><ObjectProperty IRI="#estEnseignePar"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Professeur2"/></Declaration>
+    <Declaration><NamedIndividual IRI="#Sami"/></Declaration>
+    <Declaration><NamedIndividual IRI="#FormationDataAnalyst"/></Declaration>
+    <Declaration><NamedIndividual IRI="#CertificationDataAnalyst"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ExamenML"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ProjetPython"/></Declaration>
+    <Declaration><NamedIndividual IRI="#LivrePython"/></Declaration>
+    <Declaration><NamedIndividual IRI="#VideoMachineLearning"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ArticleAlgorithmique"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ModuleIA"/></Declaration>
+    <Declaration><NamedIndividual IRI="#ApprendreML"/></Declaration>
+    <Declaration><AnnotationProperty abbreviatedIRI="rdfs:comment"/></Declaration>
+    <DisjointClasses><Class IRI="#CoursTheorique"/><Class IRI="#CoursPratique"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#Apprenant"/><Class IRI="#Enseignant"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#Article"/><Class IRI="#Livre"/><Class IRI="#Video"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#Examen"/><Class IRI="#Projet"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#FormationUniversitaire"/><Class IRI="#FormationProfessionnelle"/></DisjointClasses>
+    <DisjointClasses><Class IRI="#Personne"/><Class IRI="#Cours"/><Class IRI="#Competence"/><Class IRI="#Formation"/><Class IRI="#Programme"/><Class IRI="#Evaluation"/><Class IRI="#RessourcePedagogique"/><Class IRI="#ParcoursApprentissage"/><Class IRI="#Certification"/><Class IRI="#ModuleFormation"/><Class IRI="#ObjectifPedagogique"/></DisjointClasses>
+    <EquivalentClasses><Class IRI="#Enseignant"/><ObjectIntersectionOf><Class IRI="#Personne"/><ObjectMinCardinality cardinality="1"><ObjectProperty IRI="#enseigne"/><Class IRI="#Cours"/></ObjectMinCardinality></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#Apprenant"/><ObjectIntersectionOf><Class IRI="#Personne"/><ObjectMinCardinality cardinality="1"><ObjectProperty IRI="#suitFormation"/><Class IRI="#Formation"/></ObjectMinCardinality></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#CoursAvecPrerequis"/><ObjectIntersectionOf><Class IRI="#Cours"/><ObjectMinCardinality cardinality="1"><ObjectProperty IRI="#aPourPrerequis"/><Class IRI="#Competence"/></ObjectMinCardinality></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#FormationCertifiante"/><ObjectIntersectionOf><Class IRI="#Formation"/><ObjectMinCardinality cardinality="1"><ObjectProperty IRI="#delivreCertification"/><Class IRI="#Certification"/></ObjectMinCardinality></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#CoursAvance"/><ObjectIntersectionOf><Class IRI="#Cours"/><DataHasValue><DataProperty IRI="#niveau"/><Literal>Avancé</Literal></DataHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <EquivalentClasses><Class IRI="#CoursDebutant"/><ObjectIntersectionOf><Class IRI="#Cours"/><DataHasValue><DataProperty IRI="#niveau"/><Literal>Débutant</Literal></DataHasValue></ObjectIntersectionOf></EquivalentClasses>
+    <SubClassOf><Class IRI="#CoursAvance"/><Class IRI="#Cours"/></SubClassOf>
+    <SubClassOf><Class IRI="#CoursDebutant"/><Class IRI="#Cours"/></SubClassOf>
+    <SubClassOf><Class IRI="#CoursAvecPrerequis"/><Class IRI="#Cours"/></SubClassOf>
+    <SubClassOf><Class IRI="#FormationCertifiante"/><Class IRI="#Formation"/></SubClassOf>
+    <InverseObjectProperties><ObjectProperty IRI="#inclutCours"/><ObjectProperty IRI="#faitPartieDe"/></InverseObjectProperties>
+    <InverseObjectProperties><ObjectProperty IRI="#enseigne"/><ObjectProperty IRI="#estEnseignePar"/></InverseObjectProperties>
+    <ObjectPropertyDomain><ObjectProperty IRI="#estEnseignePar"/><Class IRI="#Cours"/></ObjectPropertyDomain>
+    <ObjectPropertyRange><ObjectProperty IRI="#estEnseignePar"/><Class IRI="#Enseignant"/></ObjectPropertyRange>
+    <TransitiveObjectProperty><ObjectProperty IRI="#precede"/></TransitiveObjectProperty>
+    <SubObjectPropertyOf><ObjectProperty IRI="#contientCours"/><ObjectProperty IRI="#inclut"/></SubObjectPropertyOf>
+    <SubObjectPropertyOf><ObjectProperty IRI="#inclutCours"/><ObjectProperty IRI="#inclut"/></SubObjectPropertyOf>
+    <SubObjectPropertyOf><ObjectProperty IRI="#inclutCoursModule"/><ObjectProperty IRI="#inclut"/></SubObjectPropertyOf>
+    <SubObjectPropertyOf><ObjectProperty IRI="#contientModule"/><ObjectProperty IRI="#inclut"/></SubObjectPropertyOf>
+    <SubObjectPropertyOf><ObjectProperty IRI="#contientProgramme"/><ObjectProperty IRI="#inclut"/></SubObjectPropertyOf>
+    <FunctionalDataProperty><DataProperty IRI="#codeCours"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#email"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#nom"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#duree"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#niveau"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#titre"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#dateDebut"/></FunctionalDataProperty>
+    <FunctionalDataProperty><DataProperty IRI="#niveauCompetence"/></FunctionalDataProperty>
+    <DataPropertyDomain><DataProperty IRI="#titre"/><ObjectUnionOf><Class IRI="#Formation"/><Class IRI="#Cours"/><Class IRI="#ModuleFormation"/><Class IRI="#Programme"/><Class IRI="#ParcoursApprentissage"/><Class IRI="#Certification"/><Class IRI="#RessourcePedagogique"/><Class IRI="#Evaluation"/></ObjectUnionOf></DataPropertyDomain>
+    <ClassAssertion><Class IRI="#Competence"/><NamedIndividual IRI="#AlgorithmiqueCompetence"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Competence"/><NamedIndividual IRI="#MachineLearningCompetence"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Competence"/><NamedIndividual IRI="#ProgrammationPython"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Competence"/><NamedIndividual IRI="#TravailEquipe"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Personne"/><NamedIndividual IRI="#Professeur2"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Personne"/><NamedIndividual IRI="#Sami"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#FormationProfessionnelle"/><NamedIndividual IRI="#FormationDataAnalyst"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Certification"/><NamedIndividual IRI="#CertificationDataAnalyst"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Examen"/><NamedIndividual IRI="#ExamenML"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Projet"/><NamedIndividual IRI="#ProjetPython"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Livre"/><NamedIndividual IRI="#LivrePython"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Video"/><NamedIndividual IRI="#VideoMachineLearning"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#Article"/><NamedIndividual IRI="#ArticleAlgorithmique"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#ModuleFormation"/><NamedIndividual IRI="#ModuleIA"/></ClassAssertion>
+    <ClassAssertion><Class IRI="#ObjectifPedagogique"/><NamedIndividual IRI="#ApprendreML"/></ClassAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#precede"/><NamedIndividual IRI="#Algorithmique"/><NamedIndividual IRI="#Python"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#estPrerequisDe"/><NamedIndividual IRI="#PrerequisAlgorithmique"/><NamedIndividual IRI="#MachineLearning"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#inclutCoursModule"/><NamedIndividual IRI="#ModuleProgrammation"/><NamedIndividual IRI="#Algorithmique"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#inclutCoursModule"/><NamedIndividual IRI="#ModuleProgrammation"/><NamedIndividual IRI="#Python"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#inclutCoursModule"/><NamedIndividual IRI="#ModuleIA"/><NamedIndividual IRI="#MachineLearning"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#contientModule"/><NamedIndividual IRI="#GenieInformatique"/><NamedIndividual IRI="#ModuleIA"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#contientCours"/><NamedIndividual IRI="#ProgrammeGenieInformatique"/><NamedIndividual IRI="#Python"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#inclutCours"/><NamedIndividual IRI="#ParcoursDataScience"/><NamedIndividual IRI="#Python"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#utiliseRessource"/><NamedIndividual IRI="#Python"/><NamedIndividual IRI="#LivrePython"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#utiliseRessource"/><NamedIndividual IRI="#MachineLearning"/><NamedIndividual IRI="#VideoMachineLearning"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#utiliseRessource"/><NamedIndividual IRI="#Algorithmique"/><NamedIndividual IRI="#ArticleAlgorithmique"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#aPourEvaluation"/><NamedIndividual IRI="#MachineLearning"/><NamedIndividual IRI="#ExamenML"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#aPourEvaluation"/><NamedIndividual IRI="#Python"/><NamedIndividual IRI="#ProjetPython"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#aPourObjectif"/><NamedIndividual IRI="#MachineLearning"/><NamedIndividual IRI="#ApprendreML"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#possedeCompetence"/><NamedIndividual IRI="#Ghada"/><NamedIndividual IRI="#TravailEquipe"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#enseigne"/><NamedIndividual IRI="#Professeur2"/><NamedIndividual IRI="#Python"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#suitFormation"/><NamedIndividual IRI="#Sami"/><NamedIndividual IRI="#FormationDataAnalyst"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#possedeCompetence"/><NamedIndividual IRI="#Sami"/><NamedIndividual IRI="#AlgorithmiqueCompetence"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#delivreCertification"/><NamedIndividual IRI="#FormationDataAnalyst"/><NamedIndividual IRI="#CertificationDataAnalyst"/></ObjectPropertyAssertion>
+    <ObjectPropertyAssertion><ObjectProperty IRI="#contientModule"/><NamedIndividual IRI="#FormationDataAnalyst"/><NamedIndividual IRI="#ModuleIA"/></ObjectPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#Algorithmique"/><Literal>Algorithmique et structures de données</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#Python"/><Literal>Programmation Python</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#MachineLearning"/><Literal>Introduction au Machine Learning</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#GenieInformatique"/><Literal>Diplôme national d'ingénieur en Génie Informatique</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#description"/><NamedIndividual IRI="#GenieInformatique"/><Literal>Formation universitaire de 5 ans en informatique</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#dateDebut"/><NamedIndividual IRI="#GenieInformatique"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-15T08:00:00</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#FormationDataAnalyst"/><Literal>Formation professionnelle Data Analyst</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#description"/><NamedIndividual IRI="#FormationDataAnalyst"/><Literal>Formation courte orientée analyse de données</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#dateDebut"/><NamedIndividual IRI="#FormationDataAnalyst"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T09:00:00</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#CertificationPython"/><Literal>Certification Python</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#CertificationDataAnalyst"/><Literal>Certification Data Analyst</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ModuleProgrammation"/><Literal>Module Programmation</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ModuleIA"/><Literal>Module Intelligence Artificielle</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ProgrammeGenieInformatique"/><Literal>Programme Génie Informatique</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ParcoursDataScience"/><Literal>Parcours Data Science</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#LivrePython"/><Literal>Apprendre Python pas à pas</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#VideoMachineLearning"/><Literal>Vidéo : bases du Machine Learning</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ArticleAlgorithmique"/><Literal>Article : complexité des algorithmes</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ExamenML"/><Literal>Examen final Machine Learning</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#titre"/><NamedIndividual IRI="#ProjetPython"/><Literal>Mini-projet Python</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#descriptionCompetence"/><NamedIndividual IRI="#AlgorithmiqueCompetence"/><Literal>Concevoir et analyser des algorithmes</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#niveauCompetence"/><NamedIndividual IRI="#AlgorithmiqueCompetence"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#descriptionCompetence"/><NamedIndividual IRI="#ProgrammationPython"/><Literal>Écrire des programmes en Python</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#niveauCompetence"/><NamedIndividual IRI="#ProgrammationPython"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#descriptionCompetence"/><NamedIndividual IRI="#MachineLearningCompetence"/><Literal>Entraîner et évaluer des modèles de ML</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#niveauCompetence"/><NamedIndividual IRI="#MachineLearningCompetence"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#descriptionCompetence"/><NamedIndividual IRI="#TravailEquipe"/><Literal>Collaborer efficacement en équipe</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#niveauCompetence"/><NamedIndividual IRI="#TravailEquipe"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#nom"/><NamedIndividual IRI="#Professeur2"/><Literal>Professeur2</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#email"/><NamedIndividual IRI="#Professeur2"/><Literal>Professeur2@esprit.tn</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#nom"/><NamedIndividual IRI="#Sami"/><Literal>Sami</Literal></DataPropertyAssertion>
+    <DataPropertyAssertion><DataProperty IRI="#email"/><NamedIndividual IRI="#Sami"/><Literal>sami@esprit.tn</Literal></DataPropertyAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Enseignant</IRI><Literal>Personne qui enseigne au moins un cours (condition nécessaire et suffisante)</Literal></AnnotationAssertion>
+    <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Apprenant</IRI><Literal>Personne qui suit au moins une formation (condition nécessaire et suffisante)</Literal></AnnotationAssertion>
+</Ontology>
+
+<!-- EduPath - corrigé et complété -->

@@ -1,0 +1,30 @@
+{% extends "core/base.html" %}
+{% block titre %}Graphe{% endblock %}
+{% block tete %}<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>{% endblock %}
+{% block contenu %}
+<h1>Graphe de connaissances</h1>
+<p class="sous-titre">Les individus de l'ontologie et leurs relations, lus depuis Fuseki. Faites glisser les nœuds, zoomez avec la molette.</p>
+<div class="carte">
+  <div class="legende" id="legende" style="margin-bottom:12px"></div>
+  <div id="reseau"></div>
+  <div id="sp"></div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+const COULEURS = { Cours: '#2f6b45', Apprenant: '#e07b39', Enseignant: '#c0392b', Formation: '#2e6fa7',
+                   Competence: '#8e6bbf', Programme: '#6b756f', ParcoursApprentissage: '#d4a017' };
+document.getElementById('legende').innerHTML = Object.entries(COULEURS).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
+api('/api/graphe').then(g => {
+  afficherSparql('sp', g.sparql);
+  if (typeof vis === 'undefined') { document.getElementById('reseau').innerHTML = '<div class="vide">Bibliothèque vis-network non chargée (connexion internet requise).</div>'; return; }
+  const nodes = new vis.DataSet(g.noeuds.map(n => ({ id: n.id, label: n.label.length > 28 ? n.label.slice(0, 26) + '…' : n.label, title: n.groupe + ' : ' + n.label,
+    color: { background: COULEURS[n.groupe] || '#999', border: '#fff' }, font: { color: '#23302a', size: 13 }, shape: 'dot',
+    size: n.groupe === 'Cours' ? 16 : 11 })));
+  const edges = new vis.DataSet(g.aretes.map(e => ({ from: e.from, to: e.to, label: e.label, arrows: 'to',
+    font: { size: 9, color: '#6b756f', strokeWidth: 0 }, color: { color: '#c9c1ae' } })));
+  new vis.Network(document.getElementById('reseau'), { nodes, edges },
+    { physics: { barnesHut: { gravitationalConstant: -9000, springLength: 140 } }, interaction: { hover: true } });
+}).catch(e => toast(e.message, true));
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+# Python 3.11, 3.12 ou 3.13 recommandé
+Django>=4.2,<7
+rdflib>=7.0
+SPARQLWrapper>=2.0
+requests>=2.31
+owlready2>=0.46          # intégration de données + raisonneur HermiT (Java requis)
+spacy==3.8.7             # module NLP / TALN
+preshed==3.0.12          # version compatible avec le modèle français de spaCy
+# puis : python -m spacy download fr_core_news_sm

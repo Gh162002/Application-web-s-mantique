@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% block titre %}Recommandation{% endblock %}
+{% block contenu %}
+<h1>Recommandation de parcours</h1>
+<p class="sous-titre">À partir des compétences d'un apprenant, des prérequis des cours et de la propriété transitive
+  <code>precede</code>, EduPath indique ce qui lui manque et dans quel ordre suivre les cours.</p>
+
+<div class="carte">
+  <div class="grille g3" style="align-items:end">
+    <div><label>Apprenant</label><select id="apprenant"></select></div>
+    <div><label>Cours visé (facultatif)</label><select id="cible"></select></div>
+    <button class="btn" onclick="calculer()">Calculer le parcours</button>
+  </div>
+</div>
+<div id="resultat"></div>
+{% endblock %}
+{% block script %}
+<script>
+let OPT;
+(async () => {
+  OPT = await api('/api/options');
+  remplirSelect('apprenant', OPT.apprenants, null);
+  remplirSelect('cible', OPT.cours, '— aucun —');
+  document.getElementById('apprenant').value = 'Ghada';
+  document.getElementById('cible').value = 'DeepLearning';
+  calculer();
+})();
+
+async function calculer() {
+  const ap = document.getElementById('apprenant').value, cible = document.getElementById('cible').value;
+  try {
+    const r = await api(`/api/recommandation?apprenant=${ap}&cours=${cible}`);
+    const nomAp = document.getElementById('apprenant').selectedOptions[0].text;
+    const nomCible = cible ? document.getElementById('cible').selectedOptions[0].text : '';
+    let html = `<div class="grille g2">
+      <div class="carte"><h2>Compétences de ${echapper(nomAp)}</h2>
+        ${r.acquises.length ? '<ul class="liste-simple">' + r.acquises.map(k => `<li>✅ ${echapper(k.label)}</li>`).join('') + '</ul>' : '<div class="vide">Aucune</div>'}</div>
+      <div class="carte"><h2>Cours accessibles dès maintenant</h2>
+        <p class="sous-titre" style="margin:-6px 0 10px">Tous les prérequis sont acquis et le cours apporte une nouvelle compétence.</p>
+        ${r.accessibles.length ? r.accessibles.map(c => `<div style="margin-bottom:6px">📘 ${echapper(c.titre)} <span class="badge ${c.niveau}">${c.niveau}</span></div>`).join('') : '<div class="vide">Aucun</div>'}</div>
+    </div>`;
+    if (cible) {
+      html += `<div class="carte"><h2>Objectif : ${echapper(nomCible)}</h2>
+        ${r.pret ? `<p class="ok">🎉 ${echapper(nomAp)} possède tous les prérequis : il/elle peut suivre ce cours directement.</p>`
+                 : `<p class="ko">Compétences manquantes :</p><ul class="liste-simple">${r.manquantes.map(k => `<li>❌ ${echapper(k.label)}</li>`).join('')}</ul>`}
+        <h3 style="color:var(--vert-fonce);font-size:15px;margin-top:18px">Parcours conseillé (ordre déduit de <code>precede</code>)</h3>
+        <div class="chemin">${r.chemin.map(c => `<div class="pas">${echapper(c.titre)}<br><span class="badge ${c.niveau}">${c.niveau}</span></div><span class="fleche">➜</span>`).join('')}
+          <div class="pas cible">${echapper(nomCible)}</div></div>
+        ${!r.chemin.length ? '<p class="sous-titre">Aucun cours préalable à suivre.</p>' : ''}
+      </div>`;
+    }
+    html += '<div class="carte"><h2>Requêtes SPARQL utilisées</h2><div id="sp"></div></div>';
+    document.getElementById('resultat').innerHTML = html;
+    afficherSparql('sp', r.sparql, 'Voir les requêtes (FILTER NOT EXISTS, propriété transitive)');
+  } catch (e) { toast(e.message, true); }
+}
+</script>
+{% endblock %}

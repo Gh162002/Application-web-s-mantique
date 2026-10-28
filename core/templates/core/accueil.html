@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<h1>Tableau de bord</h1>
+<p class="sous-titre">EduPath organise les cours, les compétences, les formations et les prérequis pour apprendre progressivement.</p>
+
+<div class="grille g4" id="stats"></div>
+
+<div class="grille g2" style="margin-top:20px">
+  <div class="carte">
+    <h2>Architecture de l'application</h2>
+    <div class="archi">
+      <div class="bloc"><b>Front-end</b><small>Templates Django + JavaScript</small></div><div class="fl">⇄</div>
+      <div class="bloc"><b>Back-end</b><small>Django · API JSON · module NLP spaCy</small></div><div class="fl">⇄</div>
+      <div class="bloc"><b>Fuseki</b><small>Serveur SPARQL (Apache Jena)</small></div><div class="fl">⇠</div>
+      <div class="bloc"><b>Ontologie</b><small>Protégé · OWL · HermiT</small></div>
+    </div>
+    <p class="sous-titre" style="margin:16px 0 0">Le front appelle l'API en JSON, le back-end génère les requêtes SPARQL
+      et les envoie à Fuseki, qui interroge l'ontologie EduPath (faits déclarés + faits déduits par HermiT).</p>
+  </div>
+  <div class="carte">
+    <h2>Cours par niveau</h2>
+    <div id="niveaux"></div>
+    <div id="sparql-stats"></div>
+  </div>
+</div>
+
+<div class="carte">
+  <h2>Que pouvez-vous faire ?</h2>
+  <div class="grille g3">
+    <div><b>💬 Poser une question</b><br><span class="sous-titre">« Qui enseigne le machine learning ? » → traduit en SPARQL par le module NLP (spaCy).</span></div>
+    <div><b>📚 Gérer les cours</b><br><span class="sous-titre">Ajouter, modifier, supprimer, filtrer et rechercher (CRUD SPARQL).</span></div>
+    <div><b>🧭 Être guidé</b><br><span class="sous-titre">Recommandation de parcours selon les compétences et les prérequis.</span></div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+const NOMS = { Cours: 'Cours', Apprenant: 'Apprenants', Enseignant: 'Enseignants', Formation: 'Formations',
+  Competence: 'Compétences', ParcoursApprentissage: 'Parcours', RessourcePedagogique: 'Ressources', Triplets: 'Triplets RDF' };
+api('/api/stats').then(d => {
+  const ordre = ['Cours', 'Apprenant', 'Enseignant', 'Formation', 'Competence', 'ParcoursApprentissage', 'RessourcePedagogique', 'Triplets'];
+  document.getElementById('stats').innerHTML = ordre.map(k =>
+    `<div class="stat"><div class="n">${d.compteurs[k] ?? 0}</div><div class="l">${NOMS[k]}</div></div>`).join('');
+  const max = Math.max(...d.par_niveau.map(n => n.nombre), 1);
+  const ord = { 'Débutant': 0, 'Intermédiaire': 1, 'Avancé': 2 };
+  document.getElementById('niveaux').innerHTML = d.par_niveau.sort((a, b) => ord[a.niveau] - ord[b.niveau]).map(n =>
+    `<div class="barre-niv"><span style="width:110px">${echapper(n.niveau)}</span>
+     <div class="b" style="width:${n.nombre / max * 60}%"></div><b>${n.nombre}</b></div>`).join('');
+  afficherSparql('sparql-stats', d.sparql);
+}).catch(e => toast(e.message, true));
+</script>
+{% endblock %}

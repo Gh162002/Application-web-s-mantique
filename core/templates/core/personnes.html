@@ -1,0 +1,132 @@
+{% extends "core/base.html" %}
+{% block titre %}Apprenants & enseignants{% endblock %}
+{% block contenu %}
+<h1>Apprenants &amp; enseignants</h1>
+<p class="sous-titre">Les individus de la classe Personne. Un nouvel apprenant est classé automatiquement grâce à la règle
+  <i>Apprenant ≡ Personne ⊓ suitFormation min 1 Formation</i>.</p>
+
+<div class="carte">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 style="margin:0">Apprenants</h2>
+    <div style="display:flex;gap:8px">
+      <input id="a-q" placeholder="Rechercher un nom…" style="width:200px">
+      <select id="a-formation" style="width:230px"></select>
+      <button class="btn orange" onclick="nouvelApprenant()">+ Apprenant</button>
+    </div>
+  </div>
+  <div id="apprenants" style="margin-top:14px"></div>
+  <div id="sparql-apprenants"></div>
+</div>
+
+<div class="carte">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="margin:0">Enseignants</h2>
+    <button class="btn orange" onclick="nouvelEnseignant()">+ Enseignant</button>
+  </div>
+  <div id="enseignants" style="margin-top:14px"></div>
+  <div id="sparql-enseignants"></div>
+</div>
+<div class="carte" id="carte-maj" style="display:none"><h2>Dernière opération</h2><div id="sparql-maj"></div></div>
+
+<div class="modale" id="m-apprenant">
+  <div class="boite">
+    <h2 id="ma-titre">Nouvel apprenant</h2>
+    <div class="grille g2">
+      <div class="champ"><label>Nom complet *</label><input id="ap-nom"></div>
+      <div class="champ"><label>Email</label><input id="ap-email" type="email"></div>
+    </div>
+    <div class="champ"><label>Formation suivie</label><select id="ap-formation"></select></div>
+    <div class="champ"><label>Compétences acquises</label><div class="cases" id="ap-competences"></div></div>
+    <div class="pied"><button class="btn sec" onclick="fermer('m-apprenant')">Annuler</button>
+      <button class="btn" onclick="enregistrerApprenant()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="modale" id="m-enseignant">
+  <div class="boite">
+    <h2>Nouvel enseignant</h2>
+    <div class="grille g2">
+      <div class="champ"><label>Nom complet *</label><input id="en-nom"></div>
+      <div class="champ"><label>Email</label><input id="en-email" type="email"></div>
+    </div>
+    <div class="champ"><label>Cours enseignés</label><div class="cases" id="en-cours"></div></div>
+    <div class="pied"><button class="btn sec" onclick="fermer('m-enseignant')">Annuler</button>
+      <button class="btn" onclick="enregistrerEnseignant()">Enregistrer</button></div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+let OPT, APPRENANTS = [], edition = null;
+const nomComp = id => (OPT.competences.find(c => c.id === id) || { label: id }).label.split(' — ')[0];
+
+async function init() {
+  OPT = await api('/api/options');
+  remplirSelect('a-formation', OPT.formations, 'Toutes les formations');
+  remplirSelect('ap-formation', OPT.formations, '— aucune —');
+  document.getElementById('a-q').addEventListener('input', () => { clearTimeout(window._t); window._t = setTimeout(chargerApprenants, 250); });
+  document.getElementById('a-formation').addEventListener('change', chargerApprenants);
+  chargerApprenants(); chargerEnseignants();
+}
+
+async function chargerApprenants() {
+  const p = new URLSearchParams({ q: document.getElementById('a-q').value, formation: document.getElementById('a-formation').value });
+  const r = await api('/api/apprenants?' + p);
+  APPRENANTS = r.resultats;
+  document.getElementById('apprenants').innerHTML = !r.resultats.length ? '<div class="vide">Aucun apprenant</div>' :
+    `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Formation</th><th>Compétences</th><th></th></tr></thead><tbody>` +
+    r.resultats.map(a => `<tr><td><b>${echapper(a.nom)}</b></td><td>${echapper(a.email || '')}</td>
+      <td>${echapper(a.titreFormation || '—')}</td><td>${a.competences.map(k => `<span class="badge">${echapper(nomComp(k))}</span>`).join('')}</td>
+      <td class="actions"><button class="btn sec petit" onclick="modifierApprenant('${a.id}')">Modifier</button>
+      <button class="btn danger petit" onclick="supprimer('apprenants','${a.id}')">Supprimer</button></td></tr>`).join('') + '</tbody></table></div>';
+  afficherSparql('sparql-apprenants', r.sparql);
+}
+
+async function chargerEnseignants() {
+  const r = await api('/api/enseignants');
+  document.getElementById('enseignants').innerHTML =
+    `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Nb</th><th>Cours enseignés</th><th></th></tr></thead><tbody>` +
+    r.resultats.map(e => `<tr><td><b>${echapper(e.nom)}</b></td><td>${echapper(e.email || '')}</td><td>${e.nbCours}</td>
+      <td>${echapper(e.cours || '—')}</td><td><button class="btn danger petit" onclick="supprimer('enseignants','${e.id}')">Supprimer</button></td></tr>`).join('') +
+    '</tbody></table></div>';
+  afficherSparql('sparql-enseignants', r.sparql);
+}
+
+function nouvelApprenant() {
+  edition = null; document.getElementById('ma-titre').textContent = 'Nouvel apprenant';
+  ['ap-nom', 'ap-email', 'ap-formation'].forEach(i => document.getElementById(i).value = '');
+  cases('ap-competences', OPT.competences, 'apcomp'); ouvrir('m-apprenant');
+}
+function modifierApprenant(id) {
+  const a = APPRENANTS.find(x => x.id === id); edition = id;
+  document.getElementById('ma-titre').textContent = 'Modifier ' + a.nom;
+  document.getElementById('ap-nom').value = a.nom; document.getElementById('ap-email').value = a.email || '';
+  document.getElementById('ap-formation').value = a.formation || '';
+  cases('ap-competences', OPT.competences, 'apcomp', a.competences); ouvrir('m-apprenant');
+}
+async function enregistrerApprenant() {
+  const d = { nom: document.getElementById('ap-nom').value.trim(), email: document.getElementById('ap-email').value.trim(),
+              formation: document.getElementById('ap-formation').value, competences: valeursCochees('apcomp') };
+  try {
+    const r = edition ? await api('/api/apprenants/' + edition, 'PUT', d) : await api('/api/apprenants', 'POST', d);
+    fermer('m-apprenant'); toast(r.message); maj(r.sparql); chargerApprenants();
+  } catch (e) { toast(e.message, true); }
+}
+function nouvelEnseignant() {
+  ['en-nom', 'en-email'].forEach(i => document.getElementById(i).value = '');
+  cases('en-cours', OPT.cours, 'encours'); ouvrir('m-enseignant');
+}
+async function enregistrerEnseignant() {
+  const d = { nom: document.getElementById('en-nom').value.trim(), email: document.getElementById('en-email').value.trim(), cours: valeursCochees('encours') };
+  try { const r = await api('/api/enseignants', 'POST', d); fermer('m-enseignant'); toast(r.message); maj(r.sparql); chargerEnseignants(); }
+  catch (e) { toast(e.message, true); }
+}
+async function supprimer(type, id) {
+  if (!confirm('Supprimer cet individu de l\'ontologie ?')) return;
+  try { const r = await api(`/api/${type}/${id}`, 'DELETE'); toast(r.message); maj(r.sparql); chargerApprenants(); chargerEnseignants(); }
+  catch (e) { toast(e.message, true); }
+}
+function maj(q) { document.getElementById('carte-maj').style.display = ''; afficherSparql('sparql-maj', q, 'Requêtes SPARQL Update exécutées', true); }
+init();
+</script>
+{% endblock %}

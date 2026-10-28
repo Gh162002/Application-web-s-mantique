@@ -1,0 +1,75 @@
+{% extends "core/base.html" %}
+{% block titre %}Assistant NLP{% endblock %}
+{% block contenu %}
+<h1>Assistant en langage naturel</h1>
+<p class="sous-titre">Posez une question en français : le module NLP (spaCy) la traduit en requête SPARQL exécutée sur Fuseki.
+  <b>Aucune API de LLM n'est utilisée.</b></p>
+
+<div class="carte">
+  <div class="question-barre">
+    <input id="question" placeholder="Ex. : Qui enseigne le machine learning ?" autofocus>
+    <button class="btn" onclick="poser()">Demander</button>
+  </div>
+  <div class="exemples" id="exemples"></div>
+</div>
+
+<div id="reponse"></div>
+{% endblock %}
+{% block script %}
+<script>
+const EXEMPLES = [
+  'Qui enseigne le machine learning ?', 'Quels cours enseigne Karim Trabelsi ?', 'Quels sont les prérequis du deep learning ?',
+  'Quels cours sont avancés ?', 'Les cours pratiques de niveau débutant', 'Les cours de moins de 35 heures',
+  'Qui suit la formation data analyst ?', 'Quelles compétences possède Ghada ?', 'Quels cours contient le parcours IA ?',
+  'Quels cours faut-il suivre avant le NLP ?', 'Que manque-t-il à Ghada pour suivre le deep learning ?',
+  'Quels cours recommander à Rami ?', 'Combien de cours avancés ?', 'Quelles formations sont certifiantes ?',
+  'Qui maîtrise le SQL ?', 'Qui enseigne pyhton ?'];
+document.getElementById('exemples').innerHTML = EXEMPLES.map(q =>
+  `<button class="exemple" onclick="poser(this.textContent)">${echapper(q)}</button>`).join('');
+document.getElementById('question').addEventListener('keydown', e => { if (e.key === 'Enter') poser(); });
+
+const ENTETES = { titre: 'Titre', nom: 'Nom', email: 'Email', niveau: 'Niveau', duree: 'Durée (h)', cours: 'Cours',
+  enseignant: 'Enseignant', competence: 'Compétence', description: 'Description', apprenant: 'Apprenant', formation: 'Formation',
+  ressource: 'Ressource', type: 'Type', nombre: 'Nombre', individu: 'Individu', libelle: 'Libellé', ordre: 'Ordre',
+  coursConseille: 'Cours conseillé', titreCours: 'Titre du cours', niveauRequis: 'Niveau requis', certification: 'Certification', code: 'Code' };
+
+async function poser(texte) {
+  const champ = document.getElementById('question');
+  if (texte) champ.value = texte;
+  const q = champ.value.trim(); if (!q) return;
+  const zone = document.getElementById('reponse');
+  zone.innerHTML = '<div class="carte vide">Analyse en cours…</div>';
+  try {
+    const r = await api('/api/question', 'POST', { question: q });
+    const a = r.analyse;
+    const tokens = a.tokens.map(t => `<span class="tok">${echapper(t.texte)}<small>${echapper(t.lemme)}</small><em>${t.pos}</em></span>`).join('');
+    const entites = a.entites.length ? a.entites.map(e =>
+      `<span class="entite">« ${echapper(e.texte)} » → <b>${e.candidats.map(c => echapper(c.id) + ' <small>(' + c.types.join(', ') + ')</small>').join(' / ')}</b>
+       ${e.mode !== 'exact' ? '<small> · ' + echapper(e.mode) + '</small>' : ''}</span>`).join('') : '<span class="sous-titre">Aucune entité de l\'ontologie reconnue</span>';
+    const params = Object.entries(a.parametres).filter(([k, v]) => v !== null)
+      .map(([k, v]) => `<span class="badge">${echapper(k)} = ${echapper(v)}</span>`).join(' ');
+    zone.innerHTML = `
+      <div class="carte">
+        <h2>Réponse ${r.resultats.length ? `<span class="badge">${r.resultats.length} résultat(s)</span>` : ''}</h2>
+        ${r.sparql ? tableau(r.colonnes, r.resultats, ENTETES)
+                   : '<div class="vide">Je n\'ai pas compris la question. Essayez un des exemples ci-dessus.</div>'}
+      </div>
+      <div class="carte">
+        <h2>Comment la question a été traduite <span class="sous-titre" style="font-size:13px">(${r.duree_ms} ms)</span></h2>
+        <div class="etapes">
+          <div class="etape"><div class="num">1</div><div><h3>Analyse linguistique <span class="outil">spaCy fr_core_news_sm : tokenisation, lemmatisation, POS</span></h3>${tokens}</div></div>
+          <div class="etape"><div class="num">2</div><div><h3>Reconnaissance des entités de l'ontologie <span class="outil">spaCy PhraseMatcher (dictionnaire construit depuis Fuseki) + difflib (fautes de frappe)</span></h3>${entites}
+            ${a.nombres.length ? '<div style="margin-top:6px">Nombres détectés : <b>' + a.nombres.join(', ') + '</b></div>' : ''}</div></div>
+          <div class="etape"><div class="num">3</div><div><h3>Détection de l'intention <span class="outil">règles sur les lemmes + types d'entités</span></h3>
+            <span class="intention">${echapper(a.intention)}</span> ${params}</div></div>
+          <div class="etape"><div class="num">4</div><div><h3>Requête SPARQL générée <span class="outil">gabarit rempli avec les URIs</span></h3>
+            ${r.sparql ? `<pre class="code">${colorerSparql(r.sparql)}</pre>` : '<span class="sous-titre">—</span>'}</div></div>
+          <div class="etape"><div class="num">5</div><div><h3>Exécution sur Fuseki <span class="outil">SPARQLWrapper → résultats JSON</span></h3>
+            ${r.resultats.length} ligne(s) renvoyée(s)</div></div>
+        </div>
+      </div>`;
+  } catch (e) { zone.innerHTML = ''; toast(e.message, true); }
+}
+const qs = new URLSearchParams(location.search).get('q'); if (qs) poser(qs);
+</script>
+{% endblock %}

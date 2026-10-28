@@ -1,0 +1,926 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/edupath/ontologies/2026/EduPath"
+         xmlns="http://www.semanticweb.org/edupath/ontologies/2026/EduPath#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/edupath/ontologies/2026/EduPath"/>
+
+<owl:ObjectProperty rdf:about="#aPourEvaluation">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#Evaluation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aPourObjectif">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#ObjectifPedagogique"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aPourPrerequis">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#Competence"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#contientCours">
+  <rdfs:domain rdf:resource="#Programme"/>
+  <rdfs:range rdf:resource="#Cours"/>
+  <rdfs:subPropertyOf rdf:resource="#inclut"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#contientModule">
+  <rdfs:domain rdf:resource="#Formation"/>
+  <rdfs:range rdf:resource="#ModuleFormation"/>
+  <rdfs:subPropertyOf rdf:resource="#inclut"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#contientProgramme">
+  <rdfs:domain rdf:resource="#Formation"/>
+  <rdfs:range rdf:resource="#Programme"/>
+  <rdfs:subPropertyOf rdf:resource="#inclut"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#delivreCertification">
+  <rdfs:domain rdf:resource="#Formation"/>
+  <rdfs:range rdf:resource="#Certification"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#developpeCompetence">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#Competence"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#enseigne">
+  <rdfs:domain rdf:resource="#Enseignant"/>
+  <rdfs:range rdf:resource="#Cours"/>
+  <owl:inverseOf rdf:resource="#estEnseignePar"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#estPrerequisDe">
+  <rdfs:domain rdf:resource="#Prerequis"/>
+  <rdfs:range rdf:resource="#Cours"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#faitPartieDe">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#ParcoursApprentissage"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inclutCours">
+  <rdfs:domain rdf:resource="#ParcoursApprentissage"/>
+  <rdfs:range rdf:resource="#Cours"/>
+  <owl:inverseOf rdf:resource="#faitPartieDe"/>
+  <rdfs:subPropertyOf rdf:resource="#inclut"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inclutCoursModule">
+  <rdfs:domain rdf:resource="#ModuleFormation"/>
+  <rdfs:range rdf:resource="#Cours"/>
+  <rdfs:subPropertyOf rdf:resource="#inclut"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#possedeCompetence">
+  <rdfs:domain rdf:resource="#Apprenant"/>
+  <rdfs:range rdf:resource="#Competence"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#precede">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#Cours"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#suitFormation">
+  <rdfs:domain rdf:resource="#Apprenant"/>
+  <rdfs:range rdf:resource="#Formation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#utiliseRessource">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#RessourcePedagogique"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inclut"/>
+
+<owl:ObjectProperty rdf:about="#estEnseignePar">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="#Enseignant"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#codeCours">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#dateDebut">
+  <rdfs:domain rdf:resource="#Formation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdfs:domain rdf:resource="#Formation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#descriptionCompetence">
+  <rdfs:domain rdf:resource="#Competence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#duree">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#email">
+  <rdfs:domain rdf:resource="#Personne"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#niveau">
+  <rdfs:domain rdf:resource="#Cours"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#niveauCompetence">
+  <rdfs:domain rdf:resource="#Competence"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nom">
+  <rdfs:domain rdf:resource="#Personne"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#titre">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Formation"/>
+        <rdf:Description rdf:about="#Cours"/>
+        <rdf:Description rdf:about="#ModuleFormation"/>
+        <rdf:Description rdf:about="#Programme"/>
+        <rdf:Description rdf:about="#ParcoursApprentissage"/>
+        <rdf:Description rdf:about="#Certification"/>
+        <rdf:Description rdf:about="#RessourcePedagogique"/>
+        <rdf:Description rdf:about="#Evaluation"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+</owl:DatatypeProperty>
+
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2000/01/rdf-schema#comment"/>
+
+<owl:Class rdf:about="#Apprenant">
+  <rdfs:subClassOf rdf:resource="#Personne"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#possedeCompetence"/>
+      <owl:someValuesFrom rdf:resource="#Competence"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#Enseignant"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Personne"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#suitFormation"/>
+          <owl:onClass rdf:resource="#Formation"/>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Personne qui suit au moins une formation (condition nécessaire et suffisante)</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Article">
+  <rdfs:subClassOf rdf:resource="#RessourcePedagogique"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Certification"/>
+
+<owl:Class rdf:about="#Competence"/>
+
+<owl:Class rdf:about="#Cours">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#developpeCompetence"/>
+      <owl:someValuesFrom rdf:resource="#Competence"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#CoursPratique">
+  <rdfs:subClassOf rdf:resource="#Cours"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoursTheorique">
+  <rdfs:subClassOf rdf:resource="#Cours"/>
+  <owl:disjointWith rdf:resource="#CoursPratique"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Enseignant">
+  <rdfs:subClassOf rdf:resource="#Personne"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Personne"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#enseigne"/>
+          <owl:onClass rdf:resource="#Cours"/>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Personne qui enseigne au moins un cours (condition nécessaire et suffisante)</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Evaluation"/>
+
+<owl:Class rdf:about="#Examen">
+  <rdfs:subClassOf rdf:resource="#Evaluation"/>
+  <owl:disjointWith rdf:resource="#Projet"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Formation">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#contientProgramme"/>
+      <owl:someValuesFrom rdf:resource="#Programme"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#FormationProfessionnelle">
+  <rdfs:subClassOf rdf:resource="#Formation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FormationUniversitaire">
+  <rdfs:subClassOf rdf:resource="#Formation"/>
+  <owl:disjointWith rdf:resource="#FormationProfessionnelle"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Livre">
+  <rdfs:subClassOf rdf:resource="#RessourcePedagogique"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ModuleFormation"/>
+
+<owl:Class rdf:about="#ObjectifPedagogique"/>
+
+<owl:Class rdf:about="#ParcoursApprentissage">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#inclutCours"/>
+      <owl:someValuesFrom rdf:resource="#Cours"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Personne"/>
+
+<owl:Class rdf:about="#Prerequis"/>
+
+<owl:Class rdf:about="#Programme">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#contientCours"/>
+      <owl:someValuesFrom rdf:resource="#Cours"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Projet">
+  <rdfs:subClassOf rdf:resource="#Evaluation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RessourcePedagogique"/>
+
+<owl:Class rdf:about="#Video">
+  <rdfs:subClassOf rdf:resource="#RessourcePedagogique"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoursAvance">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Cours"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#niveau"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Avancé</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Cours"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoursDebutant">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Cours"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#niveau"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Débutant</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Cours"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoursAvecPrerequis">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Cours"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#aPourPrerequis"/>
+          <owl:onClass rdf:resource="#Competence"/>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Cours"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FormationCertifiante">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Formation"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#delivreCertification"/>
+          <owl:onClass rdf:resource="#Certification"/>
+          <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Formation"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Algorithmique">
+  <rdf:type rdf:resource="#CoursPratique"/>
+  <developpeCompetence rdf:resource="#AlgorithmiqueCompetence"/>
+  <precede rdf:resource="#Python"/>
+  <utiliseRessource rdf:resource="#ArticleAlgorithmique"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Algorithmique et structures de données</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ALGO001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermédiaire</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AlgorithmiqueCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concevoir et analyser des algorithmes</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApprendrePython">
+  <rdf:type rdf:resource="#ObjectifPedagogique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CertificationPython">
+  <rdf:type rdf:resource="#Certification"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Certification Python</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GenieInformatique">
+  <rdf:type rdf:resource="#FormationUniversitaire"/>
+  <contientModule rdf:resource="#ModuleProgrammation"/>
+  <contientProgramme rdf:resource="#ProgrammeGenieInformatique"/>
+  <delivreCertification rdf:resource="#CertificationPython"/>
+  <contientModule rdf:resource="#ModuleIA"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Formation universitaire de 5 ans en informatique</description>
+  <dateDebut rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-09-15T08:00:00</dateDebut>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diplôme national d'ingénieur en Génie Informatique</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ghada">
+  <rdf:type rdf:resource="#Apprenant"/>
+  <possedeCompetence rdf:resource="#ProgrammationPython"/>
+  <suitFormation rdf:resource="#GenieInformatique"/>
+  <possedeCompetence rdf:resource="#TravailEquipe"/>
+  <possedeCompetence rdf:resource="#AlgorithmiqueCompetence"/>
+  <possedeCompetence rdf:resource="#SQLCompetence"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ghada</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ghada.mahmoud@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MachineLearning">
+  <rdf:type rdf:resource="#CoursPratique"/>
+  <aPourPrerequis rdf:resource="#AlgorithmiqueCompetence"/>
+  <aPourPrerequis rdf:resource="#ProgrammationPython"/>
+  <developpeCompetence rdf:resource="#MachineLearningCompetence"/>
+  <utiliseRessource rdf:resource="#VideoMachineLearning"/>
+  <aPourEvaluation rdf:resource="#ExamenML"/>
+  <aPourObjectif rdf:resource="#ApprendreML"/>
+  <aPourPrerequis rdf:resource="#StatistiquesCompetence"/>
+  <precede rdf:resource="#DeepLearning"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Introduction au Machine Learning</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ML001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Avancé</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MachineLearningCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entraîner et évaluer des modèles de ML</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModuleProgrammation">
+  <rdf:type rdf:resource="#ModuleFormation"/>
+  <inclutCoursModule rdf:resource="#Algorithmique"/>
+  <inclutCoursModule rdf:resource="#Python"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Module Programmation</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParcoursDataScience">
+  <rdf:type rdf:resource="#ParcoursApprentissage"/>
+  <inclutCours rdf:resource="#Algorithmique"/>
+  <inclutCours rdf:resource="#MachineLearning"/>
+  <inclutCours rdf:resource="#Python"/>
+  <inclutCours rdf:resource="#Statistiques"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parcours Data Science</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PrerequisAlgorithmique">
+  <rdf:type rdf:resource="#Prerequis"/>
+  <estPrerequisDe rdf:resource="#MachineLearning"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Professeur1">
+  <rdf:type rdf:resource="#Enseignant"/>
+  <enseigne rdf:resource="#Algorithmique"/>
+  <enseigne rdf:resource="#MachineLearning"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Professeur1</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Professeur1@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProgrammationPython">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Écrire des programmes en Python</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProgrammeGenieInformatique">
+  <rdf:type rdf:resource="#Programme"/>
+  <contientCours rdf:resource="#Algorithmique"/>
+  <contientCours rdf:resource="#MachineLearning"/>
+  <contientCours rdf:resource="#Python"/>
+  <contientCours rdf:resource="#BasesDeDonnees"/>
+  <contientCours rdf:resource="#Statistiques"/>
+  <contientCours rdf:resource="#WebSemantique"/>
+  <contientCours rdf:resource="#DeepLearning"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programme Génie Informatique</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TravailEquipe">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Collaborer efficacement en équipe</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Python">
+  <rdf:type rdf:resource="#CoursTheorique"/>
+  <aPourObjectif rdf:resource="#ApprendrePython"/>
+  <developpeCompetence rdf:resource="#ProgrammationPython"/>
+  <precede rdf:resource="#MachineLearning"/>
+  <utiliseRessource rdf:resource="#LivrePython"/>
+  <aPourEvaluation rdf:resource="#ProjetPython"/>
+  <precede rdf:resource="#Django"/>
+  <precede rdf:resource="#WebSemantique"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programmation Python</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PY001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Débutant</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Professeur2">
+  <rdf:type rdf:resource="#Personne"/>
+  <enseigne rdf:resource="#Python"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Professeur2</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Professeur2@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sami">
+  <rdf:type rdf:resource="#Personne"/>
+  <suitFormation rdf:resource="#FormationDataAnalyst"/>
+  <possedeCompetence rdf:resource="#AlgorithmiqueCompetence"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sami</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sami@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FormationDataAnalyst">
+  <rdf:type rdf:resource="#FormationProfessionnelle"/>
+  <delivreCertification rdf:resource="#CertificationDataAnalyst"/>
+  <contientModule rdf:resource="#ModuleIA"/>
+  <contientProgramme rdf:resource="#ProgrammeDataAnalyst"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Formation courte orientée analyse de données</description>
+  <dateDebut rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T09:00:00</dateDebut>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Formation professionnelle Data Analyst</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CertificationDataAnalyst">
+  <rdf:type rdf:resource="#Certification"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Certification Data Analyst</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamenML">
+  <rdf:type rdf:resource="#Examen"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examen final Machine Learning</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProjetPython">
+  <rdf:type rdf:resource="#Projet"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mini-projet Python</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LivrePython">
+  <rdf:type rdf:resource="#Livre"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apprendre Python pas à pas</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VideoMachineLearning">
+  <rdf:type rdf:resource="#Video"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vidéo : bases du Machine Learning</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ArticleAlgorithmique">
+  <rdf:type rdf:resource="#Article"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Article : complexité des algorithmes</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModuleIA">
+  <rdf:type rdf:resource="#ModuleFormation"/>
+  <inclutCoursModule rdf:resource="#MachineLearning"/>
+  <inclutCoursModule rdf:resource="#DeepLearning"/>
+  <inclutCoursModule rdf:resource="#TraitementLangageNaturel"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Module Intelligence Artificielle</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApprendreML">
+  <rdf:type rdf:resource="#ObjectifPedagogique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SQLCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concevoir et interroger une base de données relationnelle</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#StatistiquesCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Analyser des données avec les statistiques</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeveloppementWebCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Créer des applications web (HTML, CSS, JS)</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DjangoCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Développer un back-end avec Django</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeepLearningCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Construire des réseaux de neurones profonds</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NLPCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traiter automatiquement le langage naturel</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WebSemantiqueCompetence">
+  <rdf:type rdf:resource="#Competence"/>
+  <descriptionCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Modéliser des ontologies et interroger en SPARQL</descriptionCompetence>
+  <niveauCompetence rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</niveauCompetence>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VideoSQL">
+  <rdf:type rdf:resource="#Video"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vidéo : SQL pour débutants</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LivreDeepLearning">
+  <rdf:type rdf:resource="#Livre"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deep Learning avec Python</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ArticleWebSemantique">
+  <rdf:type rdf:resource="#Article"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Article : introduction au Web sémantique</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VideoDjango">
+  <rdf:type rdf:resource="#Video"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vidéo : créer une API avec Django</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LivreStatistiques">
+  <rdf:type rdf:resource="#Livre"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statistiques pour la data science</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamenBD">
+  <rdf:type rdf:resource="#Examen"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examen Bases de données</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProjetDjango">
+  <rdf:type rdf:resource="#Projet"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Projet application Django</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProjetWebSemantique">
+  <rdf:type rdf:resource="#Projet"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mini-projet Web sémantique</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamenDeepLearning">
+  <rdf:type rdf:resource="#Examen"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examen Deep Learning</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MaitriserDjango">
+  <rdf:type rdf:resource="#ObjectifPedagogique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ConstruireOntologie">
+  <rdf:type rdf:resource="#ObjectifPedagogique"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasesDeDonnees">
+  <rdf:type rdf:resource="#CoursPratique"/>
+  <developpeCompetence rdf:resource="#SQLCompetence"/>
+  <utiliseRessource rdf:resource="#VideoSQL"/>
+  <aPourEvaluation rdf:resource="#ExamenBD"/>
+  <precede rdf:resource="#DeveloppementWeb"/>
+  <precede rdf:resource="#WebSemantique"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bases de données relationnelles et SQL</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BD001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Débutant</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Statistiques">
+  <rdf:type rdf:resource="#CoursTheorique"/>
+  <developpeCompetence rdf:resource="#StatistiquesCompetence"/>
+  <utiliseRessource rdf:resource="#LivreStatistiques"/>
+  <precede rdf:resource="#MachineLearning"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statistiques et probabilités</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">STAT001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Débutant</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeveloppementWeb">
+  <rdf:type rdf:resource="#CoursPratique"/>
+  <developpeCompetence rdf:resource="#DeveloppementWebCompetence"/>
+  <aPourPrerequis rdf:resource="#SQLCompetence"/>
+  <precede rdf:resource="#Django"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Développement Web (HTML, CSS, JavaScript)</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WEB001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermédiaire</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Django">
+  <rdf:type rdf:resource="#CoursPratique"/>
+  <developpeCompetence rdf:resource="#DjangoCompetence"/>
+  <aPourPrerequis rdf:resource="#ProgrammationPython"/>
+  <aPourPrerequis rdf:resource="#DeveloppementWebCompetence"/>
+  <utiliseRessource rdf:resource="#VideoDjango"/>
+  <aPourEvaluation rdf:resource="#ProjetDjango"/>
+  <aPourObjectif rdf:resource="#MaitriserDjango"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Framework Django</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DJ001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermédiaire</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeepLearning">
+  <rdf:type rdf:resource="#CoursTheorique"/>
+  <developpeCompetence rdf:resource="#DeepLearningCompetence"/>
+  <aPourPrerequis rdf:resource="#MachineLearningCompetence"/>
+  <utiliseRessource rdf:resource="#LivreDeepLearning"/>
+  <aPourEvaluation rdf:resource="#ExamenDeepLearning"/>
+  <precede rdf:resource="#TraitementLangageNaturel"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deep Learning et réseaux de neurones</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DL001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Avancé</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TraitementLangageNaturel">
+  <rdf:type rdf:resource="#CoursPratique"/>
+  <developpeCompetence rdf:resource="#NLPCompetence"/>
+  <aPourPrerequis rdf:resource="#DeepLearningCompetence"/>
+  <aPourPrerequis rdf:resource="#ProgrammationPython"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traitement du langage naturel (NLP)</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NLP001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Avancé</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WebSemantique">
+  <rdf:type rdf:resource="#CoursTheorique"/>
+  <developpeCompetence rdf:resource="#WebSemantiqueCompetence"/>
+  <aPourPrerequis rdf:resource="#SQLCompetence"/>
+  <aPourPrerequis rdf:resource="#ProgrammationPython"/>
+  <utiliseRessource rdf:resource="#ArticleWebSemantique"/>
+  <aPourEvaluation rdf:resource="#ProjetWebSemantique"/>
+  <aPourObjectif rdf:resource="#ConstruireOntologie"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Web sémantique et ontologies</titre>
+  <codeCours rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WS001</codeCours>
+  <duree rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</duree>
+  <niveau rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Avancé</niveau>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProgrammeDevWeb">
+  <rdf:type rdf:resource="#Programme"/>
+  <contientCours rdf:resource="#BasesDeDonnees"/>
+  <contientCours rdf:resource="#DeveloppementWeb"/>
+  <contientCours rdf:resource="#Django"/>
+  <contientCours rdf:resource="#Python"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programme Développement Web</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProgrammeDataAnalyst">
+  <rdf:type rdf:resource="#Programme"/>
+  <contientCours rdf:resource="#Python"/>
+  <contientCours rdf:resource="#Statistiques"/>
+  <contientCours rdf:resource="#BasesDeDonnees"/>
+  <contientCours rdf:resource="#MachineLearning"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programme Data Analyst</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ModuleWeb">
+  <rdf:type rdf:resource="#ModuleFormation"/>
+  <inclutCoursModule rdf:resource="#DeveloppementWeb"/>
+  <inclutCoursModule rdf:resource="#Django"/>
+  <inclutCoursModule rdf:resource="#WebSemantique"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Module Web</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParcoursIA">
+  <rdf:type rdf:resource="#ParcoursApprentissage"/>
+  <inclutCours rdf:resource="#MachineLearning"/>
+  <inclutCours rdf:resource="#DeepLearning"/>
+  <inclutCours rdf:resource="#TraitementLangageNaturel"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parcours Intelligence Artificielle</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParcoursDevWeb">
+  <rdf:type rdf:resource="#ParcoursApprentissage"/>
+  <inclutCours rdf:resource="#BasesDeDonnees"/>
+  <inclutCours rdf:resource="#DeveloppementWeb"/>
+  <inclutCours rdf:resource="#Django"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parcours Développeur Web</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CertificationDevWeb">
+  <rdf:type rdf:resource="#Certification"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Certification Développeur Web</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CertificationIA">
+  <rdf:type rdf:resource="#Certification"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Certification Intelligence Artificielle</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FormationDevWeb">
+  <rdf:type rdf:resource="#FormationProfessionnelle"/>
+  <contientProgramme rdf:resource="#ProgrammeDevWeb"/>
+  <contientModule rdf:resource="#ModuleWeb"/>
+  <delivreCertification rdf:resource="#CertificationDevWeb"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Formation professionnelle Développeur Web</titre>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bootcamp de 6 mois en développement web full stack</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MasterIA">
+  <rdf:type rdf:resource="#FormationUniversitaire"/>
+  <contientModule rdf:resource="#ModuleIA"/>
+  <contientModule rdf:resource="#ModuleProgrammation"/>
+  <delivreCertification rdf:resource="#CertificationIA"/>
+  <contientProgramme rdf:resource="#ProgrammeIA"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mastère professionnel en Intelligence Artificielle</titre>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mastère de 2 ans spécialisé en IA</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProgrammeIA">
+  <rdf:type rdf:resource="#Programme"/>
+  <contientCours rdf:resource="#MachineLearning"/>
+  <contientCours rdf:resource="#DeepLearning"/>
+  <contientCours rdf:resource="#TraitementLangageNaturel"/>
+  <contientCours rdf:resource="#Statistiques"/>
+  <titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programme Intelligence Artificielle</titre>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Professeur3">
+  <rdf:type rdf:resource="#Personne"/>
+  <enseigne rdf:resource="#BasesDeDonnees"/>
+  <enseigne rdf:resource="#WebSemantique"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sarra Ben Ali</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sarra.benali@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Professeur4">
+  <rdf:type rdf:resource="#Personne"/>
+  <enseigne rdf:resource="#DeveloppementWeb"/>
+  <enseigne rdf:resource="#Django"/>
+  <enseigne rdf:resource="#DeepLearning"/>
+  <enseigne rdf:resource="#TraitementLangageNaturel"/>
+  <enseigne rdf:resource="#Statistiques"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Karim Trabelsi</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">karim.trabelsi@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yasmine">
+  <rdf:type rdf:resource="#Personne"/>
+  <suitFormation rdf:resource="#MasterIA"/>
+  <possedeCompetence rdf:resource="#ProgrammationPython"/>
+  <possedeCompetence rdf:resource="#StatistiquesCompetence"/>
+  <possedeCompetence rdf:resource="#MachineLearningCompetence"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yasmine Gharbi</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">yasmine.gharbi@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rami">
+  <rdf:type rdf:resource="#Personne"/>
+  <suitFormation rdf:resource="#FormationDevWeb"/>
+  <possedeCompetence rdf:resource="#SQLCompetence"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rami Haddad</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rami.haddad@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ines">
+  <rdf:type rdf:resource="#Personne"/>
+  <suitFormation rdf:resource="#GenieInformatique"/>
+  <possedeCompetence rdf:resource="#ProgrammationPython"/>
+  <possedeCompetence rdf:resource="#DeveloppementWebCompetence"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ines Jlassi</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ines.jlassi@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Omar">
+  <rdf:type rdf:resource="#Personne"/>
+  <suitFormation rdf:resource="#FormationDataAnalyst"/>
+  <possedeCompetence rdf:resource="#ProgrammationPython"/>
+  <possedeCompetence rdf:resource="#SQLCompetence"/>
+  <possedeCompetence rdf:resource="#StatistiquesCompetence"/>
+  <nom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Omar Mansouri</nom>
+  <email rdf:datatype="http://www.w3.org/2001/XMLSchema#string">omar.mansouri@esprit.tn</email>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Personne"/>
+    <rdf:Description rdf:about="#Cours"/>
+    <rdf:Description rdf:about="#Competence"/>
+    <rdf:Description rdf:about="#Formation"/>
+    <rdf:Description rdf:about="#Programme"/>
+    <rdf:Description rdf:about="#Evaluation"/>
+    <rdf:Description rdf:about="#RessourcePedagogique"/>
+    <rdf:Description rdf:about="#ParcoursApprentissage"/>
+    <rdf:Description rdf:about="#Certification"/>
+    <rdf:Description rdf:about="#ModuleFormation"/>
+    <rdf:Description rdf:about="#ObjectifPedagogique"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Article"/>
+    <rdf:Description rdf:about="#Livre"/>
+    <rdf:Description rdf:about="#Video"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

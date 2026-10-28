@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+{% block titre %}Console SPARQL{% endblock %}
+{% block contenu %}
+<h1>Console SPARQL</h1>
+<p class="sous-titre">Exécutez vos propres requêtes de lecture (SELECT / ASK) sur Fuseki. Le préfixe <code>edu:</code> est ajouté automatiquement.</p>
+<div class="carte">
+  <div class="exemples" id="exemples" style="margin:0 0 12px"></div>
+  <textarea id="requete" rows="9" style="font-family:monospace;font-size:13px"></textarea>
+  <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick="executer()">▶ Exécuter</button>
+    <button class="btn sec" onclick="appliquerRegles()">Appliquer les règles d'inférence</button></div>
+</div>
+<div class="carte"><div id="resultat" class="vide">Les résultats s'afficheront ici.</div></div>
+{% endblock %}
+{% block script %}
+<script>
+const EX = {
+  'Hiérarchie des classes': `SELECT ?classe ?parent WHERE {\n  ?classe rdfs:subClassOf ?parent .\n  FILTER(STRSTARTS(STR(?classe), STR(edu:)) && STRSTARTS(STR(?parent), STR(edu:)))\n} ORDER BY ?parent`,
+  'Individus déduits par HermiT': `# Sami n'a été déclaré que comme Personne : HermiT l'a classé Apprenant\nSELECT ?personne ?nom WHERE {\n  ?personne a edu:Apprenant ; edu:nom ?nom .\n}`,
+  'Transitivité de precede': `SELECT ?avant ?apres WHERE {\n  ?avant edu:precede ?apres .\n} ORDER BY ?avant`,
+  'Cours sans évaluation': `SELECT ?cours ?titre WHERE {\n  ?cours a edu:Cours ; edu:titre ?titre .\n  FILTER NOT EXISTS { ?cours edu:aPourEvaluation ?e }\n}`,
+  'Durée moyenne par niveau': `SELECT ?niveau (AVG(?duree) AS ?moyenne) (COUNT(?c) AS ?nb) WHERE {\n  ?c a edu:Cours ; edu:niveau ?niveau ; edu:duree ?duree .\n} GROUP BY ?niveau`,
+  'ASK : Ghada est-elle une Personne ?': `ASK { edu:Ghada a edu:Personne }`,
+};
+document.getElementById('exemples').innerHTML = Object.keys(EX).map(k => `<button class="exemple" onclick="charger('${k}')">${k}</button>`).join('');
+function charger(k) { document.getElementById('requete').value = 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' + EX[k]; }
+charger('Individus déduits par HermiT');
+async function executer() {
+  try {
+    const r = await api('/api/console', 'POST', { requete: document.getElementById('requete').value });
+    document.getElementById('resultat').className = '';
+    document.getElementById('resultat').innerHTML = `<p class="sous-titre">${r.resultats.length} ligne(s)</p>` + tableau(r.colonnes, r.resultats);
+  } catch (e) { toast(e.message, true); }
+}
+async function appliquerRegles() {
+  try { const r = await api('/api/regles', 'POST'); toast(r.message);
+    document.getElementById('resultat').className = ''; afficherSparql('resultat', r.sparql, 'Règles SPARQL INSERT … WHERE exécutées', true); }
+  catch (e) { toast(e.message, true); }
+}
+</script>
+{% endblock %}

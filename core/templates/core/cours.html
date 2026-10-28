@@ -1,0 +1,140 @@
+{% extends "core/base.html" %}
+{% block titre %}Cours{% endblock %}
+{% block contenu %}
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+  <div><h1>Cours</h1><p class="sous-titre">CRUD complet en SPARQL : lecture avec filtres et recherche, ajout, modification, suppression.</p></div>
+  <button class="btn orange" onclick="nouveau()">+ Nouveau cours</button>
+</div>
+
+<div class="carte">
+  <div class="filtres">
+    <div><label>Recherche (titre ou code)</label><input id="f-q" placeholder="ex. python, ML001…"></div>
+    <div><label>Niveau</label><select id="f-niveau"></select></div>
+    <div><label>Type</label><select id="f-type"></select></div>
+    <div><label>Enseignant</label><select id="f-enseignant"></select></div>
+    <div><label>Compétence développée</label><select id="f-competence"></select></div>
+    <div><label>Durée max : <b id="v-duree">—</b></label><input id="f-duree" type="range" min="20" max="60" step="5" value="60"></div>
+    <button class="btn sec" onclick="reinit()">Réinitialiser</button>
+  </div>
+</div>
+
+<div class="carte">
+  <div id="liste"></div>
+  <div id="sparql-liste"></div>
+</div>
+<div class="carte" id="carte-maj" style="display:none">
+  <h2>Dernière opération</h2>
+  <div id="sparql-maj"></div>
+</div>
+
+<!-- Fenêtre ajout / modification -->
+<div class="modale" id="modale">
+  <div class="boite">
+    <h2 id="m-titre">Nouveau cours</h2>
+    <div class="champ"><label>Titre *</label><input id="c-titre"></div>
+    <div class="grille g3">
+      <div class="champ"><label>Type *</label><select id="c-type"></select></div>
+      <div class="champ"><label>Niveau *</label><select id="c-niveau"></select></div>
+      <div class="champ"><label>Durée (heures)</label><input id="c-duree" type="number" min="1" value="30"></div>
+    </div>
+    <div class="grille g2">
+      <div class="champ"><label>Code</label><input id="c-code" placeholder="généré si vide"></div>
+      <div class="champ"><label>Enseignant</label><select id="c-enseignant"></select></div>
+    </div>
+    <div class="champ"><label>Compétences développées</label><div class="cases" id="c-competences"></div></div>
+    <div class="champ"><label>Prérequis (compétences nécessaires)</label><div class="cases" id="c-prerequis"></div></div>
+    <div class="pied"><button class="btn sec" onclick="fermer('modale')">Annuler</button>
+      <button class="btn" onclick="enregistrer()">Enregistrer</button></div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+let OPT = null, enEdition = null;
+
+async function init() {
+  OPT = await api('/api/options');
+  remplirSelect('f-niveau', OPT.niveaux); remplirSelect('f-type', OPT.types_cours);
+  remplirSelect('f-enseignant', OPT.enseignants); remplirSelect('f-competence', OPT.competences.map(c => ({ id: c.id, label: c.label.split(' — ')[0] })));
+  remplirSelect('c-niveau', OPT.niveaux, null); remplirSelect('c-type', OPT.types_cours, null);
+  remplirSelect('c-enseignant', OPT.enseignants, '— aucun —');
+  ['f-q', 'f-niveau', 'f-type', 'f-enseignant', 'f-competence', 'f-duree'].forEach(id =>
+    document.getElementById(id).addEventListener('input', () => { clearTimeout(window._t); window._t = setTimeout(charger, 250); }));
+  charger();
+}
+
+async function charger() {
+  const d = document.getElementById('f-duree').value;
+  document.getElementById('v-duree').textContent = d == 60 ? 'toutes' : d + ' h';
+  const p = new URLSearchParams({
+    q: document.getElementById('f-q').value, niveau: document.getElementById('f-niveau').value,
+    type: document.getElementById('f-type').value, enseignant: document.getElementById('f-enseignant').value,
+    competence: document.getElementById('f-competence').value, duree_max: d == 60 ? '' : d });
+  try {
+    const r = await api('/api/cours?' + p);
+    document.getElementById('liste').innerHTML = !r.resultats.length ? '<div class="vide">Aucun cours ne correspond.</div>' :
+      `<div class="table-wrap"><table><thead><tr><th>Titre</th><th>Code</th><th>Type</th><th>Niveau</th><th>Durée</th><th>Enseignant(s)</th><th></th></tr></thead><tbody>` +
+      r.resultats.map(c => `<tr><td><b>${echapper(c.titre)}</b></td><td>${echapper(c.code)}</td>
+        <td><span class="badge gris">${echapper(c.type)}</span></td><td><span class="badge ${echapper(c.niveau)}">${echapper(c.niveau)}</span></td>
+        <td>${echapper(c.duree ?? '')} h</td><td>${echapper(c.enseignants || '—')}</td>
+        <td class="actions"><button class="btn sec petit" onclick="modifier('${c.id}')">Modifier</button>
+        <button class="btn danger petit" onclick="supprimer('${c.id}', '${echapper(c.titre).replace(/'/g, "\\'")}')">Supprimer</button></td></tr>`).join('') +
+      `</tbody></table></div><p class="sous-titre" style="margin:10px 0 0">${r.resultats.length} cours</p>`;
+    afficherSparql('sparql-liste', r.sparql, 'Voir la requête SPARQL (SELECT + filtres)');
+  } catch (e) { toast(e.message, true); }
+}
+
+function reinit() {
+  ['f-q', 'f-niveau', 'f-type', 'f-enseignant', 'f-competence'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-duree').value = 60; charger();
+}
+
+function formulaire(c = {}) {
+  document.getElementById('c-titre').value = c.titre || '';
+  document.getElementById('c-type').value = c.type || 'CoursPratique';
+  document.getElementById('c-niveau').value = c.niveau || 'Débutant';
+  document.getElementById('c-duree').value = c.duree || 30;
+  document.getElementById('c-code').value = c.code || '';
+  document.getElementById('c-enseignant').value = c.enseignant || '';
+  cases('c-competences', OPT.competences, 'comp', c.competences || []);
+  cases('c-prerequis', OPT.competences, 'prereq', c.prerequis || []);
+  ouvrir('modale');
+}
+
+function nouveau() { enEdition = null; document.getElementById('m-titre').textContent = 'Nouveau cours'; formulaire(); }
+
+async function modifier(id) {
+  const { cours: f } = await api('/api/cours/' + id);
+  enEdition = id; document.getElementById('m-titre').textContent = 'Modifier le cours';
+  formulaire({
+    titre: (f.titre || [''])[0], code: (f.codeCours || [''])[0], duree: (f.duree || [30])[0], niveau: (f.niveau || [''])[0],
+    type: f.types.includes('CoursTheorique') ? 'CoursTheorique' : 'CoursPratique',
+    enseignant: (f.enseignants[0] || {}).id, competences: (f.developpeCompetence || []).map(x => x.id),
+    prerequis: (f.aPourPrerequis || []).map(x => x.id) });
+}
+
+async function enregistrer() {
+  const donnees = {
+    titre: document.getElementById('c-titre').value.trim(), type: document.getElementById('c-type').value,
+    niveau: document.getElementById('c-niveau').value, duree: document.getElementById('c-duree').value,
+    code: document.getElementById('c-code').value.trim(), enseignant: document.getElementById('c-enseignant').value,
+    competences: valeursCochees('comp'), prerequis: valeursCochees('prereq') };
+  try {
+    const r = enEdition ? await api('/api/cours/' + enEdition, 'PUT', donnees) : await api('/api/cours', 'POST', donnees);
+    fermer('modale'); toast(r.message); montrerMaj(r.sparql, enEdition ? 'UPDATE (DELETE/INSERT) + règles d\'inférence' : 'INSERT DATA + règles d\'inférence'); charger();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function supprimer(id, titre) {
+  if (!confirm(`Supprimer le cours « ${titre} » de l'ontologie ?`)) return;
+  try { const r = await api('/api/cours/' + id, 'DELETE'); toast(r.message); montrerMaj(r.sparql, 'DELETE WHERE'); charger(); }
+  catch (e) { toast(e.message, true); }
+}
+
+function montrerMaj(requetes, titre) {
+  document.getElementById('carte-maj').style.display = '';
+  afficherSparql('sparql-maj', requetes, titre, true);
+}
+init();
+</script>
+{% endblock %}

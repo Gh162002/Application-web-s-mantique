@@ -1,0 +1,853 @@
+@prefix edu: <http://www.semanticweb.org/edupath/ontologies/2026/EduPath#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/edupath/ontologies/2026/EduPath> a owl:Ontology .
+
+edu:Ghada a edu:Apprenant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "ghada.mahmoud@esprit.tn"^^xsd:string ;
+    edu:nom "Ghada"^^xsd:string ;
+    edu:possedeCompetence edu:AlgorithmiqueCompetence,
+        edu:ProgrammationPython,
+        edu:SQLCompetence,
+        edu:TravailEquipe ;
+    edu:suitFormation edu:GenieInformatique .
+
+edu:Ines a edu:Apprenant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "ines.jlassi@esprit.tn"^^xsd:string ;
+    edu:nom "Ines Jlassi"^^xsd:string ;
+    edu:possedeCompetence edu:DeveloppementWebCompetence,
+        edu:ProgrammationPython ;
+    edu:suitFormation edu:GenieInformatique .
+
+edu:Omar a edu:Apprenant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "omar.mansouri@esprit.tn"^^xsd:string ;
+    edu:nom "Omar Mansouri"^^xsd:string ;
+    edu:possedeCompetence edu:ProgrammationPython,
+        edu:SQLCompetence,
+        edu:StatistiquesCompetence ;
+    edu:suitFormation edu:FormationDataAnalyst .
+
+edu:PrerequisAlgorithmique a edu:Prerequis,
+        owl:NamedIndividual ;
+    edu:estPrerequisDe edu:MachineLearning .
+
+edu:Rami a edu:Apprenant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "rami.haddad@esprit.tn"^^xsd:string ;
+    edu:nom "Rami Haddad"^^xsd:string ;
+    edu:possedeCompetence edu:SQLCompetence ;
+    edu:suitFormation edu:FormationDevWeb .
+
+edu:Sami a edu:Apprenant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "sami@esprit.tn"^^xsd:string ;
+    edu:nom "Sami"^^xsd:string ;
+    edu:possedeCompetence edu:AlgorithmiqueCompetence ;
+    edu:suitFormation edu:FormationDataAnalyst .
+
+edu:Yasmine a edu:Apprenant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "yasmine.gharbi@esprit.tn"^^xsd:string ;
+    edu:nom "Yasmine Gharbi"^^xsd:string ;
+    edu:possedeCompetence edu:MachineLearningCompetence,
+        edu:ProgrammationPython,
+        edu:StatistiquesCompetence ;
+    edu:suitFormation edu:MasterIA .
+
+edu:aPourEvaluation a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:Evaluation .
+
+edu:aPourObjectif a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:ObjectifPedagogique .
+
+edu:codeCours a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range xsd:string .
+
+edu:contientModule a owl:ObjectProperty ;
+    rdfs:domain edu:Formation ;
+    rdfs:range edu:ModuleFormation ;
+    rdfs:subPropertyOf edu:inclut .
+
+edu:dateDebut a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Formation ;
+    rdfs:range xsd:dateTime .
+
+edu:description a owl:DatatypeProperty ;
+    rdfs:domain edu:Formation ;
+    rdfs:range xsd:string .
+
+edu:descriptionCompetence a owl:DatatypeProperty ;
+    rdfs:domain edu:Competence ;
+    rdfs:range xsd:string .
+
+edu:duree a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range xsd:integer .
+
+edu:email a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Personne ;
+    rdfs:range xsd:string .
+
+edu:estPrerequisDe a owl:ObjectProperty ;
+    rdfs:domain edu:Prerequis ;
+    rdfs:range edu:Cours .
+
+edu:inclutCoursModule a owl:ObjectProperty ;
+    rdfs:domain edu:ModuleFormation ;
+    rdfs:range edu:Cours ;
+    rdfs:subPropertyOf edu:inclut .
+
+edu:niveauCompetence a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Competence ;
+    rdfs:range xsd:integer .
+
+edu:nom a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Personne ;
+    rdfs:range xsd:string .
+
+edu:precede a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:Cours .
+
+edu:titre a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( edu:Formation edu:Cours edu:ModuleFormation edu:Programme edu:ParcoursApprentissage edu:Certification edu:RessourcePedagogique edu:Evaluation ) ] ;
+    rdfs:range xsd:string .
+
+edu:utiliseRessource a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:RessourcePedagogique .
+
+rdfs:comment a owl:AnnotationProperty .
+
+edu:ApprendreML a edu:ObjectifPedagogique,
+        owl:NamedIndividual .
+
+edu:ApprendrePython a edu:ObjectifPedagogique,
+        owl:NamedIndividual .
+
+edu:ArticleAlgorithmique a edu:Article,
+        edu:RessourcePedagogique,
+        owl:NamedIndividual ;
+    edu:titre "Article : complexité des algorithmes"^^xsd:string .
+
+edu:ArticleWebSemantique a edu:Article,
+        edu:RessourcePedagogique,
+        owl:NamedIndividual ;
+    edu:titre "Article : introduction au Web sémantique"^^xsd:string .
+
+edu:CertificationDataAnalyst a edu:Certification,
+        owl:NamedIndividual ;
+    edu:titre "Certification Data Analyst"^^xsd:string .
+
+edu:CertificationDevWeb a edu:Certification,
+        owl:NamedIndividual ;
+    edu:titre "Certification Développeur Web"^^xsd:string .
+
+edu:CertificationIA a edu:Certification,
+        owl:NamedIndividual ;
+    edu:titre "Certification Intelligence Artificielle"^^xsd:string .
+
+edu:CertificationPython a edu:Certification,
+        owl:NamedIndividual ;
+    edu:titre "Certification Python"^^xsd:string .
+
+edu:ConstruireOntologie a edu:ObjectifPedagogique,
+        owl:NamedIndividual .
+
+edu:DjangoCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Développer un back-end avec Django"^^xsd:string ;
+    edu:niveauCompetence 2 .
+
+edu:ExamenBD a edu:Evaluation,
+        edu:Examen,
+        owl:NamedIndividual ;
+    edu:titre "Examen Bases de données"^^xsd:string .
+
+edu:ExamenDeepLearning a edu:Evaluation,
+        edu:Examen,
+        owl:NamedIndividual ;
+    edu:titre "Examen Deep Learning"^^xsd:string .
+
+edu:ExamenML a edu:Evaluation,
+        edu:Examen,
+        owl:NamedIndividual ;
+    edu:titre "Examen final Machine Learning"^^xsd:string .
+
+edu:FormationDevWeb a edu:Formation,
+        edu:FormationCertifiante,
+        edu:FormationProfessionnelle,
+        owl:NamedIndividual ;
+    edu:contientModule edu:ModuleWeb ;
+    edu:contientProgramme edu:ProgrammeDevWeb ;
+    edu:delivreCertification edu:CertificationDevWeb ;
+    edu:description "Bootcamp de 6 mois en développement web full stack"^^xsd:string ;
+    edu:inclut edu:ModuleWeb,
+        edu:ProgrammeDevWeb ;
+    edu:titre "Formation professionnelle Développeur Web"^^xsd:string .
+
+edu:LivreDeepLearning a edu:Livre,
+        edu:RessourcePedagogique,
+        owl:NamedIndividual ;
+    edu:titre "Deep Learning avec Python"^^xsd:string .
+
+edu:LivrePython a edu:Livre,
+        edu:RessourcePedagogique,
+        owl:NamedIndividual ;
+    edu:titre "Apprendre Python pas à pas"^^xsd:string .
+
+edu:LivreStatistiques a edu:Livre,
+        edu:RessourcePedagogique,
+        owl:NamedIndividual ;
+    edu:titre "Statistiques pour la data science"^^xsd:string .
+
+edu:MaitriserDjango a edu:ObjectifPedagogique,
+        owl:NamedIndividual .
+
+edu:MasterIA a edu:Formation,
+        edu:FormationCertifiante,
+        edu:FormationUniversitaire,
+        owl:NamedIndividual ;
+    edu:contientModule edu:ModuleIA,
+        edu:ModuleProgrammation ;
+    edu:contientProgramme edu:ProgrammeIA ;
+    edu:delivreCertification edu:CertificationIA ;
+    edu:description "Mastère de 2 ans spécialisé en IA"^^xsd:string ;
+    edu:inclut edu:ModuleIA,
+        edu:ModuleProgrammation,
+        edu:ProgrammeIA ;
+    edu:titre "Mastère professionnel en Intelligence Artificielle"^^xsd:string .
+
+edu:NLPCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Traiter automatiquement le langage naturel"^^xsd:string ;
+    edu:niveauCompetence 3 .
+
+edu:Professeur2 a edu:Enseignant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "Professeur2@esprit.tn"^^xsd:string ;
+    edu:enseigne edu:Python ;
+    edu:nom "Professeur2"^^xsd:string .
+
+edu:ProjetDjango a edu:Evaluation,
+        edu:Projet,
+        owl:NamedIndividual ;
+    edu:titre "Projet application Django"^^xsd:string .
+
+edu:ProjetPython a edu:Evaluation,
+        edu:Projet,
+        owl:NamedIndividual ;
+    edu:titre "Mini-projet Python"^^xsd:string .
+
+edu:ProjetWebSemantique a edu:Evaluation,
+        edu:Projet,
+        owl:NamedIndividual ;
+    edu:titre "Mini-projet Web sémantique"^^xsd:string .
+
+edu:TravailEquipe a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Collaborer efficacement en équipe"^^xsd:string ;
+    edu:niveauCompetence 2 .
+
+edu:VideoDjango a edu:RessourcePedagogique,
+        edu:Video,
+        owl:NamedIndividual ;
+    edu:titre "Vidéo : créer une API avec Django"^^xsd:string .
+
+edu:VideoMachineLearning a edu:RessourcePedagogique,
+        edu:Video,
+        owl:NamedIndividual ;
+    edu:titre "Vidéo : bases du Machine Learning"^^xsd:string .
+
+edu:VideoSQL a edu:RessourcePedagogique,
+        edu:Video,
+        owl:NamedIndividual ;
+    edu:titre "Vidéo : SQL pour débutants"^^xsd:string .
+
+edu:WebSemantiqueCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Modéliser des ontologies et interroger en SPARQL"^^xsd:string ;
+    edu:niveauCompetence 3 .
+
+edu:aPourPrerequis a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:Competence .
+
+edu:contientCours a owl:ObjectProperty ;
+    rdfs:domain edu:Programme ;
+    rdfs:range edu:Cours ;
+    rdfs:subPropertyOf edu:inclut .
+
+edu:contientProgramme a owl:ObjectProperty ;
+    rdfs:domain edu:Formation ;
+    rdfs:range edu:Programme ;
+    rdfs:subPropertyOf edu:inclut .
+
+edu:delivreCertification a owl:ObjectProperty ;
+    rdfs:domain edu:Formation ;
+    rdfs:range edu:Certification .
+
+edu:developpeCompetence a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:Competence .
+
+edu:enseigne a owl:ObjectProperty ;
+    rdfs:domain edu:Enseignant ;
+    rdfs:range edu:Cours ;
+    owl:inverseOf edu:estEnseignePar .
+
+edu:estEnseignePar a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:Enseignant .
+
+edu:faitPartieDe a owl:ObjectProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range edu:ParcoursApprentissage .
+
+edu:inclutCours a owl:ObjectProperty ;
+    rdfs:domain edu:ParcoursApprentissage ;
+    rdfs:range edu:Cours ;
+    rdfs:subPropertyOf edu:inclut ;
+    owl:inverseOf edu:faitPartieDe .
+
+edu:possedeCompetence a owl:ObjectProperty ;
+    rdfs:domain edu:Apprenant ;
+    rdfs:range edu:Competence .
+
+edu:suitFormation a owl:ObjectProperty ;
+    rdfs:domain edu:Apprenant ;
+    rdfs:range edu:Formation .
+
+edu:DeepLearningCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Construire des réseaux de neurones profonds"^^xsd:string ;
+    edu:niveauCompetence 3 .
+
+edu:FormationDataAnalyst a edu:Formation,
+        edu:FormationCertifiante,
+        edu:FormationProfessionnelle,
+        owl:NamedIndividual ;
+    edu:contientModule edu:ModuleIA ;
+    edu:contientProgramme edu:ProgrammeDataAnalyst ;
+    edu:dateDebut "2026-11-02T09:00:00"^^xsd:dateTime ;
+    edu:delivreCertification edu:CertificationDataAnalyst ;
+    edu:description "Formation courte orientée analyse de données"^^xsd:string ;
+    edu:inclut edu:ModuleIA,
+        edu:ProgrammeDataAnalyst ;
+    edu:titre "Formation professionnelle Data Analyst"^^xsd:string .
+
+edu:FormationUniversitaire a owl:Class ;
+    rdfs:subClassOf edu:Formation ;
+    owl:disjointWith edu:FormationProfessionnelle .
+
+edu:GenieInformatique a edu:Formation,
+        edu:FormationCertifiante,
+        edu:FormationUniversitaire,
+        owl:NamedIndividual ;
+    edu:contientModule edu:ModuleIA,
+        edu:ModuleProgrammation ;
+    edu:contientProgramme edu:ProgrammeGenieInformatique ;
+    edu:dateDebut "2026-09-15T08:00:00"^^xsd:dateTime ;
+    edu:delivreCertification edu:CertificationPython ;
+    edu:description "Formation universitaire de 5 ans en informatique"^^xsd:string ;
+    edu:inclut edu:ModuleIA,
+        edu:ModuleProgrammation,
+        edu:ProgrammeGenieInformatique ;
+    edu:titre "Diplôme national d'ingénieur en Génie Informatique"^^xsd:string .
+
+edu:ModuleWeb a edu:ModuleFormation,
+        owl:NamedIndividual ;
+    edu:inclut edu:DeveloppementWeb,
+        edu:Django,
+        edu:WebSemantique ;
+    edu:inclutCoursModule edu:DeveloppementWeb,
+        edu:Django,
+        edu:WebSemantique ;
+    edu:titre "Module Web"^^xsd:string .
+
+edu:Prerequis a owl:Class .
+
+edu:Professeur1 a edu:Enseignant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "Professeur1@esprit.tn"^^xsd:string ;
+    edu:enseigne edu:Algorithmique,
+        edu:MachineLearning ;
+    edu:nom "Professeur1"^^xsd:string .
+
+edu:Professeur3 a edu:Enseignant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "sarra.benali@esprit.tn"^^xsd:string ;
+    edu:enseigne edu:BasesDeDonnees,
+        edu:WebSemantique ;
+    edu:nom "Sarra Ben Ali"^^xsd:string .
+
+edu:ProgrammeDataAnalyst a edu:Programme,
+        owl:NamedIndividual ;
+    edu:contientCours edu:BasesDeDonnees,
+        edu:MachineLearning,
+        edu:Python,
+        edu:Statistiques ;
+    edu:inclut edu:BasesDeDonnees,
+        edu:MachineLearning,
+        edu:Python,
+        edu:Statistiques ;
+    edu:titre "Programme Data Analyst"^^xsd:string .
+
+edu:ProgrammeDevWeb a edu:Programme,
+        owl:NamedIndividual ;
+    edu:contientCours edu:BasesDeDonnees,
+        edu:DeveloppementWeb,
+        edu:Django,
+        edu:Python ;
+    edu:inclut edu:BasesDeDonnees,
+        edu:DeveloppementWeb,
+        edu:Django,
+        edu:Python ;
+    edu:titre "Programme Développement Web"^^xsd:string .
+
+edu:ProgrammeGenieInformatique a edu:Programme,
+        owl:NamedIndividual ;
+    edu:contientCours edu:Algorithmique,
+        edu:BasesDeDonnees,
+        edu:DeepLearning,
+        edu:MachineLearning,
+        edu:Python,
+        edu:Statistiques,
+        edu:WebSemantique ;
+    edu:inclut edu:Algorithmique,
+        edu:BasesDeDonnees,
+        edu:DeepLearning,
+        edu:MachineLearning,
+        edu:Python,
+        edu:Statistiques,
+        edu:WebSemantique ;
+    edu:titre "Programme Génie Informatique"^^xsd:string .
+
+edu:ProgrammeIA a edu:Programme,
+        owl:NamedIndividual ;
+    edu:contientCours edu:DeepLearning,
+        edu:MachineLearning,
+        edu:Statistiques,
+        edu:TraitementLangageNaturel ;
+    edu:inclut edu:DeepLearning,
+        edu:MachineLearning,
+        edu:Statistiques,
+        edu:TraitementLangageNaturel ;
+    edu:titre "Programme Intelligence Artificielle"^^xsd:string .
+
+edu:niveau a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain edu:Cours ;
+    rdfs:range xsd:string .
+
+edu:Article a owl:Class ;
+    rdfs:subClassOf edu:RessourcePedagogique .
+
+edu:CoursDebutant a owl:Class ;
+    rdfs:subClassOf edu:Cours ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( edu:Cours [ a owl:Restriction ;
+                        owl:hasValue "Débutant"^^xsd:string ;
+                        owl:onProperty edu:niveau ] ) ] .
+
+edu:DeveloppementWebCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Créer des applications web (HTML, CSS, JS)"^^xsd:string ;
+    edu:niveauCompetence 2 .
+
+edu:Examen a owl:Class ;
+    rdfs:subClassOf edu:Evaluation ;
+    owl:disjointWith edu:Projet .
+
+edu:FormationProfessionnelle a owl:Class ;
+    rdfs:subClassOf edu:Formation .
+
+edu:MachineLearningCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Entraîner et évaluer des modèles de ML"^^xsd:string ;
+    edu:niveauCompetence 3 .
+
+edu:ParcoursDevWeb a edu:ParcoursApprentissage,
+        owl:NamedIndividual ;
+    edu:inclut edu:BasesDeDonnees,
+        edu:DeveloppementWeb,
+        edu:Django ;
+    edu:inclutCours edu:BasesDeDonnees,
+        edu:DeveloppementWeb,
+        edu:Django ;
+    edu:titre "Parcours Développeur Web"^^xsd:string .
+
+edu:ParcoursIA a edu:ParcoursApprentissage,
+        owl:NamedIndividual ;
+    edu:inclut edu:DeepLearning,
+        edu:MachineLearning,
+        edu:TraitementLangageNaturel ;
+    edu:inclutCours edu:DeepLearning,
+        edu:MachineLearning,
+        edu:TraitementLangageNaturel ;
+    edu:titre "Parcours Intelligence Artificielle"^^xsd:string .
+
+edu:AlgorithmiqueCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Concevoir et analyser des algorithmes"^^xsd:string ;
+    edu:niveauCompetence 2 .
+
+edu:CoursAvance a owl:Class ;
+    rdfs:subClassOf edu:Cours ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( edu:Cours [ a owl:Restriction ;
+                        owl:hasValue "Avancé"^^xsd:string ;
+                        owl:onProperty edu:niveau ] ) ] .
+
+edu:CoursTheorique a owl:Class ;
+    rdfs:subClassOf edu:Cours ;
+    owl:disjointWith edu:CoursPratique .
+
+edu:FormationCertifiante a owl:Class ;
+    rdfs:subClassOf edu:Formation ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( edu:Formation [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass edu:Certification ;
+                        owl:onProperty edu:delivreCertification ] ) ] .
+
+edu:Livre a owl:Class ;
+    rdfs:subClassOf edu:RessourcePedagogique .
+
+edu:ModuleProgrammation a edu:ModuleFormation,
+        owl:NamedIndividual ;
+    edu:inclut edu:Algorithmique,
+        edu:Python ;
+    edu:inclutCoursModule edu:Algorithmique,
+        edu:Python ;
+    edu:titre "Module Programmation"^^xsd:string .
+
+edu:ParcoursDataScience a edu:ParcoursApprentissage,
+        owl:NamedIndividual ;
+    edu:inclut edu:Algorithmique,
+        edu:MachineLearning,
+        edu:Python,
+        edu:Statistiques ;
+    edu:inclutCours edu:Algorithmique,
+        edu:MachineLearning,
+        edu:Python,
+        edu:Statistiques ;
+    edu:titre "Parcours Data Science"^^xsd:string .
+
+edu:Projet a owl:Class ;
+    rdfs:subClassOf edu:Evaluation .
+
+edu:StatistiquesCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Analyser des données avec les statistiques"^^xsd:string ;
+    edu:niveauCompetence 1 .
+
+edu:Video a owl:Class ;
+    rdfs:subClassOf edu:RessourcePedagogique .
+
+edu:Professeur4 a edu:Enseignant,
+        edu:Personne,
+        owl:NamedIndividual ;
+    edu:email "karim.trabelsi@esprit.tn"^^xsd:string ;
+    edu:enseigne edu:DeepLearning,
+        edu:DeveloppementWeb,
+        edu:Django,
+        edu:Statistiques,
+        edu:TraitementLangageNaturel ;
+    edu:nom "Karim Trabelsi"^^xsd:string .
+
+edu:inclut a owl:ObjectProperty .
+
+edu:CoursAvecPrerequis a owl:Class ;
+    rdfs:subClassOf edu:Cours ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( edu:Cours [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass edu:Competence ;
+                        owl:onProperty edu:aPourPrerequis ] ) ] .
+
+edu:ModuleIA a edu:ModuleFormation,
+        owl:NamedIndividual ;
+    edu:inclut edu:DeepLearning,
+        edu:MachineLearning,
+        edu:TraitementLangageNaturel ;
+    edu:inclutCoursModule edu:DeepLearning,
+        edu:MachineLearning,
+        edu:TraitementLangageNaturel ;
+    edu:titre "Module Intelligence Artificielle"^^xsd:string .
+
+edu:ObjectifPedagogique a owl:Class .
+
+edu:SQLCompetence a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Concevoir et interroger une base de données relationnelle"^^xsd:string ;
+    edu:niveauCompetence 1 .
+
+edu:Algorithmique a edu:Cours,
+        edu:CoursPratique,
+        owl:NamedIndividual ;
+    edu:codeCours "ALGO001"^^xsd:string ;
+    edu:developpeCompetence edu:AlgorithmiqueCompetence ;
+    edu:duree 45 ;
+    edu:estEnseignePar edu:Professeur1 ;
+    edu:faitPartieDe edu:ParcoursDataScience ;
+    edu:niveau "Intermédiaire"^^xsd:string ;
+    edu:precede edu:DeepLearning,
+        edu:Django,
+        edu:MachineLearning,
+        edu:Python,
+        edu:TraitementLangageNaturel,
+        edu:WebSemantique ;
+    edu:titre "Algorithmique et structures de données"^^xsd:string ;
+    edu:utiliseRessource edu:ArticleAlgorithmique .
+
+edu:CoursPratique a owl:Class ;
+    rdfs:subClassOf edu:Cours .
+
+edu:Enseignant a owl:Class ;
+    rdfs:comment "Personne qui enseigne au moins un cours (condition nécessaire et suffisante)"^^xsd:string ;
+    rdfs:subClassOf edu:Personne ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( edu:Personne [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass edu:Cours ;
+                        owl:onProperty edu:enseigne ] ) ] .
+
+edu:ModuleFormation a owl:Class .
+
+edu:ParcoursApprentissage a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty edu:inclutCours ;
+            owl:someValuesFrom edu:Cours ] .
+
+edu:Apprenant a owl:Class ;
+    rdfs:comment "Personne qui suit au moins une formation (condition nécessaire et suffisante)"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty edu:possedeCompetence ;
+            owl:someValuesFrom edu:Competence ],
+        edu:Personne ;
+    owl:disjointWith edu:Enseignant ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( edu:Personne [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass edu:Formation ;
+                        owl:onProperty edu:suitFormation ] ) ] .
+
+edu:Certification a owl:Class .
+
+edu:DeveloppementWeb a edu:Cours,
+        edu:CoursAvecPrerequis,
+        edu:CoursPratique,
+        owl:NamedIndividual ;
+    edu:aPourPrerequis edu:SQLCompetence ;
+    edu:codeCours "WEB001"^^xsd:string ;
+    edu:developpeCompetence edu:DeveloppementWebCompetence ;
+    edu:duree 35 ;
+    edu:estEnseignePar edu:Professeur4 ;
+    edu:faitPartieDe edu:ParcoursDevWeb ;
+    edu:niveau "Intermédiaire"^^xsd:string ;
+    edu:precede edu:Django ;
+    edu:titre "Développement Web (HTML, CSS, JavaScript)"^^xsd:string .
+
+edu:WebSemantique a edu:Cours,
+        edu:CoursAvance,
+        edu:CoursAvecPrerequis,
+        edu:CoursTheorique,
+        owl:NamedIndividual ;
+    edu:aPourEvaluation edu:ProjetWebSemantique ;
+    edu:aPourObjectif edu:ConstruireOntologie ;
+    edu:aPourPrerequis edu:ProgrammationPython,
+        edu:SQLCompetence ;
+    edu:codeCours "WS001"^^xsd:string ;
+    edu:developpeCompetence edu:WebSemantiqueCompetence ;
+    edu:duree 24 ;
+    edu:estEnseignePar edu:Professeur3 ;
+    edu:niveau "Avancé"^^xsd:string ;
+    edu:titre "Web sémantique et ontologies"^^xsd:string ;
+    edu:utiliseRessource edu:ArticleWebSemantique .
+
+edu:BasesDeDonnees a edu:Cours,
+        edu:CoursDebutant,
+        edu:CoursPratique,
+        owl:NamedIndividual ;
+    edu:aPourEvaluation edu:ExamenBD ;
+    edu:codeCours "BD001"^^xsd:string ;
+    edu:developpeCompetence edu:SQLCompetence ;
+    edu:duree 30 ;
+    edu:estEnseignePar edu:Professeur3 ;
+    edu:faitPartieDe edu:ParcoursDevWeb ;
+    edu:niveau "Débutant"^^xsd:string ;
+    edu:precede edu:DeveloppementWeb,
+        edu:Django,
+        edu:WebSemantique ;
+    edu:titre "Bases de données relationnelles et SQL"^^xsd:string ;
+    edu:utiliseRessource edu:VideoSQL .
+
+edu:ProgrammationPython a edu:Competence,
+        owl:NamedIndividual ;
+    edu:descriptionCompetence "Écrire des programmes en Python"^^xsd:string ;
+    edu:niveauCompetence 1 .
+
+edu:Programme a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty edu:contientCours ;
+            owl:someValuesFrom edu:Cours ] .
+
+edu:Statistiques a edu:Cours,
+        edu:CoursDebutant,
+        edu:CoursTheorique,
+        owl:NamedIndividual ;
+    edu:codeCours "STAT001"^^xsd:string ;
+    edu:developpeCompetence edu:StatistiquesCompetence ;
+    edu:duree 30 ;
+    edu:estEnseignePar edu:Professeur4 ;
+    edu:faitPartieDe edu:ParcoursDataScience ;
+    edu:niveau "Débutant"^^xsd:string ;
+    edu:precede edu:DeepLearning,
+        edu:MachineLearning,
+        edu:TraitementLangageNaturel ;
+    edu:titre "Statistiques et probabilités"^^xsd:string ;
+    edu:utiliseRessource edu:LivreStatistiques .
+
+edu:Django a edu:Cours,
+        edu:CoursAvecPrerequis,
+        edu:CoursPratique,
+        owl:NamedIndividual ;
+    edu:aPourEvaluation edu:ProjetDjango ;
+    edu:aPourObjectif edu:MaitriserDjango ;
+    edu:aPourPrerequis edu:DeveloppementWebCompetence,
+        edu:ProgrammationPython ;
+    edu:codeCours "DJ001"^^xsd:string ;
+    edu:developpeCompetence edu:DjangoCompetence ;
+    edu:duree 30 ;
+    edu:estEnseignePar edu:Professeur4 ;
+    edu:faitPartieDe edu:ParcoursDevWeb ;
+    edu:niveau "Intermédiaire"^^xsd:string ;
+    edu:titre "Framework Django"^^xsd:string ;
+    edu:utiliseRessource edu:VideoDjango .
+
+edu:Evaluation a owl:Class .
+
+edu:Python a edu:Cours,
+        edu:CoursDebutant,
+        edu:CoursTheorique,
+        owl:NamedIndividual ;
+    edu:aPourEvaluation edu:ProjetPython ;
+    edu:aPourObjectif edu:ApprendrePython ;
+    edu:codeCours "PY001"^^xsd:string ;
+    edu:developpeCompetence edu:ProgrammationPython ;
+    edu:duree 40 ;
+    edu:estEnseignePar edu:Professeur2 ;
+    edu:faitPartieDe edu:ParcoursDataScience ;
+    edu:niveau "Débutant"^^xsd:string ;
+    edu:precede edu:DeepLearning,
+        edu:Django,
+        edu:MachineLearning,
+        edu:TraitementLangageNaturel,
+        edu:WebSemantique ;
+    edu:titre "Programmation Python"^^xsd:string ;
+    edu:utiliseRessource edu:LivrePython .
+
+edu:TraitementLangageNaturel a edu:Cours,
+        edu:CoursAvance,
+        edu:CoursAvecPrerequis,
+        edu:CoursPratique,
+        owl:NamedIndividual ;
+    edu:aPourPrerequis edu:DeepLearningCompetence,
+        edu:ProgrammationPython ;
+    edu:codeCours "NLP001"^^xsd:string ;
+    edu:developpeCompetence edu:NLPCompetence ;
+    edu:duree 40 ;
+    edu:estEnseignePar edu:Professeur4 ;
+    edu:faitPartieDe edu:ParcoursIA ;
+    edu:niveau "Avancé"^^xsd:string ;
+    edu:titre "Traitement du langage naturel (NLP)"^^xsd:string .
+
+edu:DeepLearning a edu:Cours,
+        edu:CoursAvance,
+        edu:CoursAvecPrerequis,
+        edu:CoursTheorique,
+        owl:NamedIndividual ;
+    edu:aPourEvaluation edu:ExamenDeepLearning ;
+    edu:aPourPrerequis edu:MachineLearningCompetence ;
+    edu:codeCours "DL001"^^xsd:string ;
+    edu:developpeCompetence edu:DeepLearningCompetence ;
+    edu:duree 45 ;
+    edu:estEnseignePar edu:Professeur4 ;
+    edu:faitPartieDe edu:ParcoursIA ;
+    edu:niveau "Avancé"^^xsd:string ;
+    edu:precede edu:TraitementLangageNaturel ;
+    edu:titre "Deep Learning et réseaux de neurones"^^xsd:string ;
+    edu:utiliseRessource edu:LivreDeepLearning .
+
+edu:RessourcePedagogique a owl:Class .
+
+edu:Formation a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty edu:contientProgramme ;
+            owl:someValuesFrom edu:Programme ] .
+
+edu:MachineLearning a edu:Cours,
+        edu:CoursAvance,
+        edu:CoursAvecPrerequis,
+        edu:CoursPratique,
+        owl:NamedIndividual ;
+    edu:aPourEvaluation edu:ExamenML ;
+    edu:aPourObjectif edu:ApprendreML ;
+    edu:aPourPrerequis edu:AlgorithmiqueCompetence,
+        edu:ProgrammationPython,
+        edu:StatistiquesCompetence ;
+    edu:codeCours "ML001"^^xsd:string ;
+    edu:developpeCompetence edu:MachineLearningCompetence ;
+    edu:duree 50 ;
+    edu:estEnseignePar edu:Professeur1 ;
+    edu:faitPartieDe edu:ParcoursDataScience,
+        edu:ParcoursIA ;
+    edu:niveau "Avancé"^^xsd:string ;
+    edu:precede edu:DeepLearning,
+        edu:TraitementLangageNaturel ;
+    edu:titre "Introduction au Machine Learning"^^xsd:string ;
+    edu:utiliseRessource edu:VideoMachineLearning .
+
+edu:Personne a owl:Class .
+
+edu:Competence a owl:Class .
+
+edu:Cours a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty edu:developpeCompetence ;
+            owl:someValuesFrom edu:Competence ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( edu:Article edu:Livre edu:Video ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( edu:Personne edu:Cours edu:Competence edu:Formation edu:Programme edu:Evaluation edu:RessourcePedagogique edu:ParcoursApprentissage edu:Certification edu:ModuleFormation edu:ObjectifPedagogique ) .
+
