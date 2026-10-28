@@ -1,0 +1,20 @@
+# Blueprint Render — 1 service Django (SPARQL via rdflib / TTL)
+# Doc : https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: edupath
+    runtime: python
+    plan: starter
+    buildCommand: bash build.sh
+    startCommand: gunicorn edupath_site.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: SPARQL_BACKEND
+        value: local
+      - key: WEB_CONCURRENCY
+        value: "1"

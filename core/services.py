@@ -86,7 +86,31 @@ SELECT ?classe (COUNT(DISTINCT ?x) AS ?nombre) WHERE {
     niv, q2 = select("""
 SELECT ?niveau (COUNT(?c) AS ?nombre) WHERE { ?c a edu:Cours ; edu:niveau ?niveau . }
 GROUP BY ?niveau""")
-    return {"compteurs": stats, "par_niveau": niv, "sparql": [q, q2]}
+    types, q3 = select("""
+SELECT ?type (COUNT(DISTINCT ?c) AS ?nombre) WHERE {
+  ?c a edu:Cours ; a ?type .
+  FILTER(?type IN (edu:CoursPratique, edu:CoursTheorique))
+} GROUP BY ?type""")
+    forms, q4 = select("""
+SELECT ?label (COUNT(DISTINCT ?a) AS ?nombre) WHERE {
+  ?a a edu:Apprenant .
+  OPTIONAL { ?a edu:suitFormation ?f . OPTIONAL { ?f edu:titre ?t } }
+  BIND(COALESCE(?t, "Sans formation") AS ?label)
+} GROUP BY ?label""")
+    for t in types:
+        t["type"] = court(t.get("type", ""))
+        t["nombre"] = int(t.get("nombre", 0))
+    for nvl in niv:
+        nvl["nombre"] = int(nvl.get("nombre", 0))
+    for f in forms:
+        f["nombre"] = int(f.get("nombre", 0))
+    return {
+        "compteurs": stats,
+        "par_niveau": niv,
+        "par_type": types,
+        "par_formation": forms,
+        "sparql": [q, q2, q3, q4],
+    }
 
 
 def options():
@@ -379,6 +403,91 @@ SELECT ?k ?description WHERE {{
 
 
 # ------------------------------------------------------------------ graphe (visualisation)
+def _nom_court(valeur):
+    if not isinstance(valeur, str):
+        return str(valeur)
+    if "#" in valeur:
+        return valeur.split("#")[-1]
+    if valeur.startswith("http"):
+        return valeur.rstrip("/").rsplit("/", 1)[-1]
+    return valeur
+
+
+def graphe_individu(ident):
+    """Graphe égocentré : un individu et toutes ses relations (cours, compétences, formation…)."""
+    ident_valide(ident)
+    lignes, q = select(f"""
+SELECT ?s ?p ?o WHERE {{
+  {{ BIND(edu:{ident} AS ?s) ?s ?p ?o . }}
+  UNION
+  {{ BIND(edu:{ident} AS ?o) ?s ?p ?o . }}
+}}""")
+    types, aretes, uris = {}, [], {ident}
+    litteraux = []
+    fiche = []
+
+    def est_uri(v):
+        return isinstance(v, str) and (v.startswith(EDU) or v.startswith("http://") or v.startswith("https://"))
+
+    for l in lignes:
+        s, p, o = l.get("s"), l.get("p"), l.get("o")
+        pred = _nom_court(p)
+        sid = court(s) if est_uri(s) and str(s).startswith(EDU) else (_nom_court(s) if est_uri(s) else None)
+        oid = court(o) if est_uri(o) and str(o).startswith(EDU) else (_nom_court(o) if est_uri(o) else None)
+        if pred in ("type", "NamedIndividual"):
+            if sid and oid and oid not in ("NamedIndividual", "Thing", "Resource"):
+                types.setdefault(sid, set()).add(oid)
+            continue
+        if sid and oid:
+            uris.update((sid, oid))
+            aretes.append((sid, pred, oid))
+            if sid == ident:
+                fiche.append({"predicat": pred, "valeur": oid, "cible": oid})
+        elif sid and o is not None:
+            lit_id = f"lit_{sid}_{pred}_{len(litteraux)}"
+            litteraux.append((lit_id, str(o), pred))
+            aretes.append((sid, pred, lit_id))
+            if sid == ident:
+                fiche.append({"predicat": pred, "valeur": str(o), "cible": None})
+
+    labels = {}
+    uri_list = [u for u in uris if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", u)]
+    if uri_list:
+        valeurs = " ".join(f"edu:{u}" for u in uri_list)
+        labs, _ = select(f"""
+SELECT ?i ?l WHERE {{
+  VALUES ?i {{ {valeurs} }}
+  OPTIONAL {{ ?i edu:titre ?t }} OPTIONAL {{ ?i edu:nom ?n }}
+  OPTIONAL {{ ?i edu:descriptionCompetence ?d }}
+  BIND(COALESCE(?t, ?n, ?d) AS ?l)
+}}""")
+        labels = {court(x["i"]): x["l"] for x in labs if x.get("l")}
+
+    groupes_ok = {"Cours", "Apprenant", "Enseignant", "Formation", "Competence",
+                  "Programme", "ParcoursApprentissage", "RessourcePedagogique",
+                  "Evaluation", "Personne", "Certification"}
+    noeuds = []
+    for n in uris:
+        gs = [t for t in types.get(n, []) if t in groupes_ok] or list(types.get(n, []))
+        groupe = gs[0] if gs else "Ressource"
+        noeuds.append({
+            "id": n,
+            "label": labels.get(n, decouper_camelcase(n)),
+            "groupe": groupe,
+            "centre": n == ident,
+        })
+    for lit_id, texte, pred in litteraux:
+        noeuds.append({"id": lit_id, "label": texte, "groupe": "Info", "centre": False})
+    return {
+        "id": ident,
+        "label": labels.get(ident, decouper_camelcase(ident)),
+        "types": sorted(t for t in types.get(ident, []) if t in groupes_ok) or sorted(types.get(ident, [])),
+        "fiche": fiche,
+        "noeuds": noeuds,
+        "aretes": [{"from": s, "to": o, "label": p} for s, p, o in aretes],
+    }, q
+
+
 def graphe():
     lignes, q = select("""
 SELECT ?s ?p ?o ?ts ?to WHERE {

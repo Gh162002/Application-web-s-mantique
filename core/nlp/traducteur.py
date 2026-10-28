@@ -73,11 +73,22 @@ TYPES_COURS = {"pratique": "CoursPratique", "pratiques": "CoursPratique", "tp": 
 CLASSES = {
     "cours": "Cours", "matiere": "Cours", "module": "ModuleFormation",
     "enseignant": "Enseignant", "professeur": "Enseignant", "prof": "Enseignant", "formateur": "Enseignant",
-    "apprenant": "Apprenant", "etudiant": "Apprenant", "eleve": "Apprenant",
+    "apprenant": "Apprenant", "etudiant": "Apprenant", "etudiants": "Apprenant",
+    "eleve": "Apprenant", "eleves": "Apprenant",
     "formation": "Formation", "competence": "Competence", "parcours": "ParcoursApprentissage",
     "ressource": "RessourcePedagogique", "livre": "Livre", "video": "Video", "article": "Article",
     "certification": "Certification", "examen": "Examen", "evaluation": "Evaluation",
     "programme": "Programme", "personne": "Personne",
+    "apprenants": "Apprenant", "enseignants": "Enseignant", "professeurs": "Enseignant",
+}
+
+
+MOTS_QUESTION = {
+    "combien", "nombre", "liste", "lister", "donne", "donner", "afficher", "montre", "montrer",
+    "quels", "quelles", "quel", "quelle", "qui", "quoi", "comment", "pourquoi",
+    "enseigner", "enseigne", "suivre", "suit", "possede", "competence", "prerequis",
+    "recommander", "parcours", "formation", "etudiant", "etudiants", "apprenant", "apprenants",
+    "eleve", "eleves", "enseignant", "enseignants", "cours", "heure", "avance", "debutant",
 }
 
 
@@ -89,6 +100,22 @@ MOTS_GENERIQUES = {"introduction", "cours", "framework", "donnees", "bases", "ba
 def sans_accents(txt):
     txt = unicodedata.normalize("NFD", txt)
     return "".join(c for c in txt if unicodedata.category(c) != "Mn").lower()
+
+
+VOCAB_CORRECTION = sorted(
+    set(CLASSES) | set(NIVEAUX) | set(TYPES_COURS) | MOTS_QUESTION
+    | {sans_accents(v) for vals in SYNONYMES.values() for v in vals if " " not in v}
+)
+
+# Fautes fréquentes trop éloignées pour difflib (ex. « duno » → « donne »)
+FAUTES_FREQ = {
+    "duno": "donne", "dunne": "donne", "done": "donne", "don": "donne", "donnes": "donne",
+    "estudiant": "etudiant", "estudiants": "etudiants", "estudian": "etudiant",
+    "etudian": "etudiant", "etudient": "etudiants", "studient": "etudiant",
+    "ensigne": "enseigne", "enseingne": "enseigne", "ensegne": "enseigne",
+    "combie": "combien", "combiens": "combien", "qels": "quels", "qel": "quel",
+    "avence": "avance", "avanves": "avances",
+}
 
 
 def decouper_camelcase(nom):
@@ -182,10 +209,170 @@ class TraducteurSPARQL:
                     return c
         return None
 
+    def _corriger_texte(self, question):
+        """Corrige les fautes de frappe sans API. Ne touche pas aux noms propres."""
+        proteges = {
+            "nomme", "nommee", "nommer", "appele", "appelle", "appeler", "classe",
+            "twin", "chniti", "amin", "med", "mohamed", "ali",
+        }
+        corrections = []
+        mots = re.findall(r"[A-Za-zÀ-ÿ0-9']+|[^A-Za-zÀ-ÿ0-9']+", question)
+        vocab = list(VOCAB_CORRECTION)
+        corriges = []
+        zone_nom = False
+        for mot in mots:
+            brut = mot.strip()
+            forme = sans_accents(brut) if brut else ""
+            if forme in ("nomme", "nommee", "nommer", "appele", "appelle", "appeler"):
+                zone_nom = True
+                corriges.append(mot)
+                continue
+            if zone_nom and forme in ("de", "dans", "classe", "formation", "groupe", "qui", "avec"):
+                zone_nom = False
+            if zone_nom or forme in proteges:
+                corriges.append(mot)
+                continue
+            neuf = FAUTES_FREQ.get(forme)
+            if not neuf and re.fullmatch(r"[A-Za-zÀ-ÿ']{4,}", brut):
+                if forme in vocab or any(forme.startswith(v) or v.startswith(forme) for v in CLASSES if len(v) >= 6):
+                    corriges.append(mot)
+                    continue
+                proche = get_close_matches(forme, vocab, n=1, cutoff=0.78)
+                if proche and proche[0] != forme:
+                    neuf = proche[0]
+            if neuf and neuf != forme:
+                if brut[:1].isupper():
+                    neuf = neuf[:1].upper() + neuf[1:]
+                corrections.append({"de": brut, "vers": neuf})
+                corriges.append(neuf)
+            else:
+                corriges.append(mot)
+        texte = "".join(corriges)
+
+        def _mi_vers_les(m):
+            if not any(c["de"].lower() == m.group(2).lower() for c in corrections):
+                corrections.append({"de": m.group(2), "vers": "les"})
+            return m.group(1) + " les"
+        texte = re.sub(
+            r"\b(donne|donner|montre|montrer|liste|lister|affiche|afficher)\s+(mi|me|mo|mu|moi|mon|ma|mes)\b",
+            _mi_vers_les, texte, flags=re.I)
+        def _pluriel(m):
+            cible = {"etudiant": "etudiants", "apprenant": "apprenants", "enseignant": "enseignants"}.get(
+                sans_accents(m.group(2)))
+            if not cible:
+                return m.group(0)
+            if not any(c["vers"] == cible for c in corrections):
+                corrections.append({"de": m.group(2), "vers": cible})
+            return m.group(1) + " " + cible
+        texte = re.sub(r"\b(les)\s+(etudiant|apprenant|enseignant)\b", _pluriel, texte, flags=re.I)
+        return texte, corrections
+
+    @staticmethod
+    def _presenter(texte):
+        """Met en forme professionnelle : accents courants et capitale initiale."""
+        accents = {
+            "etudiant": "étudiant", "etudiants": "étudiants",
+            "eleve": "élève", "eleves": "élèves",
+            "prerequis": "prérequis",
+            "competence": "compétence", "competences": "compétences",
+            "debutant": "débutant", "debutants": "débutants",
+            "avance": "avancé", "avances": "avancés",
+            "theorique": "théorique", "theoriques": "théoriques",
+            "maitrise": "maîtrise", "maitriser": "maîtriser",
+            "certifiante": "certifiante", "certifiantes": "certifiantes",
+        }
+        parties = re.findall(r"[A-Za-zÀ-ÿ0-9']+|[^A-Za-zÀ-ÿ0-9']+", texte)
+        out = []
+        for p in parties:
+            cle = sans_accents(p) if p.strip() else ""
+            if cle in accents and re.fullmatch(r"[A-Za-zÀ-ÿ']+", p):
+                neuf = accents[cle]
+                if p[:1].isupper():
+                    neuf = neuf[:1].upper() + neuf[1:]
+                out.append(neuf)
+            else:
+                out.append(p)
+        s = re.sub(r"\s+", " ", "".join(out)).strip(" ,;")
+        if s:
+            s = s[0].upper() + s[1:]
+        return s
+
+    def _extraire_nom(self, question):
+        m = re.search(
+            r"(?:nomm[ée]e?|appel[ée]e?)\s+(.+?)(?=\s+(?:de la classe|de la formation|classe|formation|groupe|dans|qui|avec)\b|[.?!]|$)",
+            question, flags=re.I | re.S)
+        if m:
+            return re.sub(r"\s+", " ", m.group(1)).strip(" .,;:")
+        m = re.search(
+            r"(?:etudiant(?:e|s)?|apprenant(?:e|s)?|eleve(?:s)?|enseignant(?:e|s)?|professeur(?:s)?|cours)\s+(.+?)(?=\s+(?:de la classe|classe|formation|groupe)\b|[.?!]|$)",
+            question, flags=re.I | re.S)
+        if m:
+            nom = re.sub(r"^(?:nomm[ée]e?|appel[ée]e?)\s+", "", m.group(1).strip(), flags=re.I)
+            return re.sub(r"\s+", " ", nom).strip(" .,;:")
+        return ""
+
+    def _extraire_formation(self, question):
+        m = re.search(r"(?:classe|formation|groupe)\s+(.+)$", question, flags=re.I)
+        if not m:
+            return "", ""
+        brut = re.sub(r"\s+", " ", m.group(1)).strip(" .,;:")
+        formes = {}
+        for i, d in self.catalogue.items():
+            if "Formation" in d["types"]:
+                formes[sans_accents(d["label"])] = i
+                formes[sans_accents(i)] = i
+                formes[sans_accents(decouper_camelcase(i))] = i
+        if not formes:
+            return "", brut
+        proche = get_close_matches(sans_accents(brut), list(formes), n=1, cutoff=0.72)
+        if proche:
+            return formes[proche[0]], brut
+        return "", brut
+
+    def _email(self, nom):
+        slug = re.sub(r"[^a-z0-9]+", ".", sans_accents(nom)).strip(".")
+        return (slug or "apprenant") + "@edupath.tn"
+
+    def _detecter_action(self, question, a, Papp, Pens, C):
+        qn = sans_accents(question)
+        creer = a("ajouter", "ajoute", "creer", "inserer", "nouveau", "nouvelle") or any(
+            w in qn for w in ("ajouter", "ajoute", "creer", "créer", "inserer", "nouveau"))
+        supprimer = a("supprimer", "effacer", "enlever", "retirer") or any(
+            w in qn for w in ("supprimer", "effacer", "enlever", "retirer"))
+        if creer and a("etudiant", "apprenant", "eleve"):
+            nom = self._extraire_nom(question)
+            if not nom:
+                return {"type": "erreur", "message": "Indiquez le nom : « ajouter un étudiant nommé … »."}
+            formation, brut = self._extraire_formation(question)
+            return {
+                "type": "creer_apprenant",
+                "donnees": {"nom": nom, "email": self._email(nom), "formation": formation, "competences": []},
+                "avertissement": (f"« {brut} » n'est pas une formation de l'ontologie : étudiant créé sans formation."
+                                  if brut and not formation else ""),
+            }
+        if creer and a("enseignant", "professeur", "prof", "formateur"):
+            nom = self._extraire_nom(question)
+            if not nom:
+                return {"type": "erreur", "message": "Indiquez le nom de l'enseignant."}
+            return {"type": "creer_enseignant", "donnees": {"nom": nom, "email": self._email(nom), "cours": []}}
+        if creer and a("cours"):
+            titre = self._extraire_nom(question)
+            if not titre:
+                return {"type": "erreur", "message": "Indiquez le titre : « ajouter un cours nommé … »."}
+            return {"type": "creer_cours", "donnees": {
+                "titre": titre, "niveau": "Débutant", "type": "CoursPratique", "duree": 30,
+                "competences": [], "prerequis": []}}
+        if supprimer and (Papp or Pens or C):
+            cible = Papp or Pens or C
+            classe = "Apprenant" if Papp else ("Enseignant" if Pens else "Cours")
+            return {"type": "supprimer", "ident": cible["id"], "classe": classe, "label": cible["label"]}
+        return None
+
     # ------------------------------------------------------------------ traduction
     def traduire(self, question):
-        doc = self.nlp(question)
-        texte_norm = sans_accents(question)
+        question_corr, corrections = self._corriger_texte(question)
+        doc = self.nlp(question_corr)
+        texte_norm = sans_accents(question_corr)
         lemmes = {sans_accents(t.lemma_) for t in doc} | {sans_accents(t.text) for t in doc}
         nombres = [int(t.text) for t in doc if t.like_num and t.text.isdigit()]
         entites = self._reconnaitre_entites(texte_norm)
@@ -194,6 +381,8 @@ class TraducteurSPARQL:
             "tokens": [{"texte": t.text, "lemme": t.lemma_, "pos": t.pos_} for t in doc if not t.is_punct],
             "entites": entites,
             "nombres": nombres,
+            "corrections": corrections,
+            "question_corrigee": self._presenter(question_corr) if corrections else None,
         }
 
         P = self._premiere(entites, "Apprenant", "Enseignant")
@@ -209,13 +398,22 @@ class TraducteurSPARQL:
             """Vrai si un des mots (ou un mot de même racine) apparaît dans la question."""
             return any(m in lemmes or (len(m) >= 6 and any(l.startswith(m) for l in lemmes)) for m in mots)
 
+        action = self._detecter_action(question_corr, a, Papp, Pens, C)
+        if action:
+            analyse.update({"intention": action["type"], "parametres": {
+                k: v for k, v in action.items() if k in ("ident", "classe", "label", "avertissement")
+                or k == "donnees"}})
+            if action.get("donnees"):
+                analyse["parametres"].update(action["donnees"])
+            return {"analyse": analyse, "sparql": None, "action": action}
+
         intention, params, sparql = self._choisir(a, P, Pens, Papp, C, F, R, K, niveau, type_cours,
                                                   nombres, texte_norm)
-        if intention and a("combien", "nombre") and sparql and intention.startswith("liste"):
+        if intention and a("combien", "nombre") and not a("nomme", "nommer") and sparql and intention.startswith("liste"):
             intention = "compter_" + intention
             sparql = self._compter(sparql)
         analyse.update({"intention": intention or "inconnue", "parametres": params})
-        return {"analyse": analyse, "sparql": (PREFIXES + sparql) if sparql else None}
+        return {"analyse": analyse, "sparql": (PREFIXES + sparql) if sparql else None, "action": None}
 
     def _choisir(self, a, P, Pens, Papp, C, F, R, K, niveau, type_cours, nombres, texte):
         u = lambda e: "edu:" + e["id"]

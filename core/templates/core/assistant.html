@@ -1,75 +1,548 @@
 {% extends "core/base.html" %}
 {% block titre %}Assistant NLP{% endblock %}
-{% block contenu %}
-<h1>Assistant en langage naturel</h1>
-<p class="sous-titre">Posez une question en français : le module NLP (spaCy) la traduit en requête SPARQL exécutée sur Fuseki.
-  <b>Aucune API de LLM n'est utilisée.</b></p>
+{% block classe_corps %}asst-page{% endblock %}
+{% block tete %}{% endblock %}
 
-<div class="carte">
-  <div class="question-barre">
-    <input id="question" placeholder="Ex. : Qui enseigne le machine learning ?" autofocus>
-    <button class="btn" onclick="poser()">Demander</button>
+{% block bandeau %}
+<section class="asst-hero" aria-labelledby="asst-titre">
+  <svg class="asst-deco" viewBox="0 0 1100 280" fill="none" aria-hidden="true">
+    <circle cx="86" cy="72" r="4.5" fill="#D90429" opacity=".28"/>
+    <circle cx="210" cy="128" r="3.5" fill="#315A85" opacity=".32"/>
+    <circle cx="318" cy="58" r="3" fill="#0B1F3A" opacity=".18"/>
+    <circle cx="790" cy="64" r="4" fill="#D90429" opacity=".22"/>
+    <circle cx="910" cy="118" r="3.2" fill="#315A85" opacity=".3"/>
+    <circle cx="1020" cy="52" r="2.8" fill="#0B1F3A" opacity=".16"/>
+    <circle cx="160" cy="210" r="3" fill="#315A85" opacity=".2"/>
+    <circle cx="980" cy="200" r="3.4" fill="#D90429" opacity=".16"/>
+    <path d="M86 72 L210 128 L318 58 M210 128 L160 210 M790 64 L910 118 L1020 52 M910 118 L980 200" stroke="#315A85" stroke-width="1.1" opacity=".16"/>
+  </svg>
+  <div class="conteneur asst-hero-inner">
+    <p class="asst-badge"><span aria-hidden="true">✦</span> Assistant intelligent EduPath</p>
+    <h1 id="asst-titre">Apprenez plus intelligemment,<br><span class="asst-grad">explorez autrement.</span></h1>
+    <p class="asst-lead">Posez vos questions en langage naturel et découvrez les cours, compétences, enseignants et parcours adaptés à vos besoins.</p>
+    <ul class="asst-meta">
+      <li>Traitement du langage naturel</li>
+      <li>Ontologie OWL</li>
+      <li>SPARQL · Fuseki</li>
+    </ul>
   </div>
-  <div class="exemples" id="exemples"></div>
+</section>
+{% endblock %}
+
+{% block contenu %}
+<div class="asst">
+  <div class="asst-search-wrap">
+    <form class="asst-search" id="asst-form" role="search" aria-label="Question en langage naturel">
+      <div class="asst-search-champ">
+        <svg class="asst-search-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <label class="sr-only" for="question">Votre question</label>
+        <input id="question" name="question" type="text" autocomplete="off" spellcheck="true"
+               enterkeyhint="search"
+               placeholder="Posez votre question… Ex. : Qui enseigne le machine learning ?"
+               autofocus>
+        <button type="button" class="asst-micro" id="btn-micro" aria-label="Dicter une question" title="Dicter une question" aria-pressed="false">
+          <svg class="asst-micro-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="asst-micro-pulse" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button class="btn asst-btn" id="btn-demander" type="submit">
+        <span class="asst-btn-txt">Demander</span>
+        <svg class="asst-btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="asst-spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+  </div>
+
+  <div id="reponse" class="asst-reponse-zone" aria-live="polite"></div>
+
+  <section class="asst-explore" aria-labelledby="asst-explore-titre">
+    <header class="asst-explore-tete">
+      <h2 id="asst-explore-titre">Explorez les possibilités</h2>
+      <p>Choisissez une question pour découvrir ce que l'assistant peut vous apprendre.</p>
+    </header>
+    <div class="asst-cats">
+      <article class="asst-cat">
+        <h3>
+          <span class="asst-cat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          Cours
+        </h3>
+        <div class="asst-cat-qs">
+          <button type="button" class="exemple">Qui enseigne le machine learning ?</button>
+          <button type="button" class="exemple">Quels cours sont avancés ?</button>
+          <button type="button" class="exemple">Quels cours faut-il suivre avant le NLP ?</button>
+          <button type="button" class="exemple">Quels sont les prérequis du deep learning ?</button>
+          <button type="button" class="exemple">Les cours pratiques de niveau débutant</button>
+          <button type="button" class="exemple">Les cours de moins de 35 heures</button>
+          <button type="button" class="exemple">Quels cours recommander à Rami ?</button>
+          <button type="button" class="exemple">Combien de cours avancés ?</button>
+        </div>
+      </article>
+      <article class="asst-cat">
+        <h3>
+          <span class="asst-cat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          Compétences
+        </h3>
+        <div class="asst-cat-qs">
+          <button type="button" class="exemple">Quelles compétences possède Ghada ?</button>
+          <button type="button" class="exemple">Qui maîtrise le SQL ?</button>
+          <button type="button" class="exemple">Que manque-t-il à Ghada pour suivre le deep learning ?</button>
+        </div>
+      </article>
+      <article class="asst-cat">
+        <h3>
+          <span class="asst-cat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19h6l3-6 3 4h4M5 8h4l2-3h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Formations et parcours
+        </h3>
+        <div class="asst-cat-qs">
+          <button type="button" class="exemple">Qui suit la formation data analyst ?</button>
+          <button type="button" class="exemple">Quelles formations sont certifiantes ?</button>
+          <button type="button" class="exemple">Quels cours contient le parcours IA ?</button>
+        </div>
+      </article>
+      <article class="asst-cat">
+        <h3>
+          <span class="asst-cat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm8.5 1.5a3.5 3.5 0 1 0-1.2-6.8M3 20c.6-3 3.2-5 5.5-5s4.9 2 5.5 5m4-5c2 0 4 1.6 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          Enseignants et apprenants
+        </h3>
+        <div class="asst-cat-qs">
+          <button type="button" class="exemple">Quels cours enseigne Karim Trabelsi ?</button>
+          <button type="button" class="exemple">Qui enseigne pyhton ?</button>
+          <button type="button" class="exemple">Donne les étudiants</button>
+          <button type="button" class="exemple">Ajouter un étudiant nommé Chniti Med Amin</button>
+        </div>
+      </article>
+    </div>
+  </section>
 </div>
 
-<div id="reponse"></div>
+<div class="modale kg-modale" id="modale-graphe" role="dialog" aria-modal="true" aria-labelledby="g-titre">
+  <div class="kg-boite" role="document" onclick="event.stopPropagation()">
+    <header class="kg-entete">
+      <div class="kg-entete-id">
+        <span class="kg-avatar" id="g-avatar" aria-hidden="true">EP</span>
+        <div class="kg-entete-txt">
+          <p class="kg-kicker">Fiche d’entité RDF</p>
+          <h2 id="g-titre">Fiche</h2>
+          <p class="kg-sous" id="g-sous">Relations dans le graphe de connaissances EduPath</p>
+        </div>
+      </div>
+      <div class="kg-entete-meta">
+        <span id="g-badges-entete" class="kg-badges"></span>
+        <button type="button" class="kg-fermer" id="g-fermer" aria-label="Fermer la fiche" title="Fermer (Échap)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="kg-corps">
+      <aside class="kg-fiche" id="g-fiche"></aside>
+      <section class="kg-viz" aria-label="Graphe de connaissances">
+        <div class="kg-toolbar">
+          <div>
+            <h3>Graphe de connaissances</h3>
+            <p class="kg-counts" id="g-counts">—</p>
+          </div>
+          <div class="kg-outils">
+            <button type="button" class="kg-outil" id="g-zoom-in" aria-label="Zoom avant" title="Zoom avant">+</button>
+            <button type="button" class="kg-outil" id="g-zoom-out" aria-label="Zoom arrière" title="Zoom arrière">−</button>
+            <button type="button" class="kg-outil kg-outil-txt" id="g-fit" aria-label="Ajuster à l’écran" title="Ajuster à l’écran">Ajuster</button>
+            <button type="button" class="kg-outil kg-outil-txt" id="g-center" aria-label="Recentrer" title="Recentrer">Recentrer</button>
+          </div>
+        </div>
+        <div class="kg-legende" id="g-legende"></div>
+        <div class="kg-canvas" id="g-reseau"></div>
+      </section>
+    </div>
+  </div>
+</div>
 {% endblock %}
+
 {% block script %}
 <script>
-const EXEMPLES = [
-  'Qui enseigne le machine learning ?', 'Quels cours enseigne Karim Trabelsi ?', 'Quels sont les prérequis du deep learning ?',
-  'Quels cours sont avancés ?', 'Les cours pratiques de niveau débutant', 'Les cours de moins de 35 heures',
-  'Qui suit la formation data analyst ?', 'Quelles compétences possède Ghada ?', 'Quels cours contient le parcours IA ?',
-  'Quels cours faut-il suivre avant le NLP ?', 'Que manque-t-il à Ghada pour suivre le deep learning ?',
-  'Quels cours recommander à Rami ?', 'Combien de cours avancés ?', 'Quelles formations sont certifiantes ?',
-  'Qui maîtrise le SQL ?', 'Qui enseigne pyhton ?'];
-document.getElementById('exemples').innerHTML = EXEMPLES.map(q =>
-  `<button class="exemple" onclick="poser(this.textContent)">${echapper(q)}</button>`).join('');
-document.getElementById('question').addEventListener('keydown', e => { if (e.key === 'Enter') poser(); });
-
 const ENTETES = { titre: 'Titre', nom: 'Nom', email: 'Email', niveau: 'Niveau', duree: 'Durée (h)', cours: 'Cours',
   enseignant: 'Enseignant', competence: 'Compétence', description: 'Description', apprenant: 'Apprenant', formation: 'Formation',
   ressource: 'Ressource', type: 'Type', nombre: 'Nombre', individu: 'Individu', libelle: 'Libellé', ordre: 'Ordre',
   coursConseille: 'Cours conseillé', titreCours: 'Titre du cours', niveauRequis: 'Niveau requis', certification: 'Certification', code: 'Code' };
 
+const COLS_ENTITE = ['apprenant', 'enseignant', 'individu', 'cours', 'personne', 'formation', 'competence', 'ressource'];
+const PREDS_FR = {
+  nom: 'Nom', email: 'Email', titre: 'Titre', suitFormation: 'Formation', possedeCompetence: 'Compétence',
+  enseigne: 'Enseigne', estEnseignePar: 'Enseigné par', developpeCompetence: 'Développe',
+  aPourPrerequis: 'Prérequis', duree: 'Durée', niveau: 'Niveau', codeCours: 'Code',
+  inclutCours: 'Inclut', contientCours: 'Contient', contientProgramme: 'Programme',
+  utiliseRessource: 'Ressource', aPourEvaluation: 'Évaluation'
+};
+const COULEURS_G = {
+  Cours: '#0B1F3A', Apprenant: '#D90429', Enseignant: '#315A85', Formation: '#2e6fa7',
+  Competence: '#c9a227', Programme: '#5a6a7a', ParcoursApprentissage: '#8e6bbf',
+  Info: '#e2e8f0', Personne: '#D90429', RessourcePedagogique: '#0f766e',
+  Evaluation: '#7c3aed', Ressource: '#64748b', Certification: '#b45309'
+};
+
+const champ = document.getElementById('question');
+const btnDemander = document.getElementById('btn-demander');
+const zone = document.getElementById('reponse');
+
+document.getElementById('asst-form').addEventListener('submit', e => { e.preventDefault(); poser(); });
+champ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); poser(); } });
+
+const btnMicro = document.getElementById('btn-micro');
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recoVocale = null;
+let enEcoute = false;
+
+function etatMicro(actif, titre) {
+  enEcoute = actif;
+  btnMicro.classList.toggle('ecoute', actif);
+  btnMicro.setAttribute('aria-pressed', actif ? 'true' : 'false');
+  btnMicro.setAttribute('aria-label', actif ? 'Arrêter la dictée' : 'Dicter une question');
+  btnMicro.title = titre || (actif ? 'Écoute… cliquez pour arrêter' : 'Dicter une question');
+}
+
+function basculerVoix() {
+  if (!SpeechRec) {
+    toast('La dictée vocale n’est pas disponible ici. Ouvrez Chrome ou Edge.', true);
+    return;
+  }
+  if (enEcoute && recoVocale) { recoVocale.stop(); return; }
+  recoVocale = new SpeechRec();
+  recoVocale.lang = 'fr-FR';
+  recoVocale.interimResults = true;
+  recoVocale.continuous = false;
+  recoVocale.onstart = () => etatMicro(true);
+  recoVocale.onerror = e => {
+    etatMicro(false);
+    const msgs = {
+      'not-allowed': 'Autorisez le microphone pour dicter votre question.',
+      'no-speech': 'Aucune parole détectée. Réessayez.',
+      'audio-capture': 'Aucun microphone n’a été trouvé.',
+      'network': 'La reconnaissance vocale nécessite une connexion.'
+    };
+    toast(msgs[e.error] || 'Dictée interrompue.', true);
+  };
+  recoVocale.onresult = ev => {
+    let final = '', interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const t = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) final += t;
+      else interim += t;
+    }
+    const texte = (final || interim).trim();
+    if (texte) champ.value = texte.charAt(0).toUpperCase() + texte.slice(1);
+  };
+  recoVocale.onend = () => etatMicro(false);
+  try { recoVocale.start(); }
+  catch (e) { etatMicro(false); toast('Impossible de démarrer le microphone.', true); }
+}
+btnMicro.addEventListener('click', basculerVoix);
+document.querySelectorAll('.exemple').forEach(b => {
+  b.addEventListener('click', () => poser(b.textContent.trim()));
+});
+
+function tableauCliquable(colonnes, lignes, entetes = {}) {
+  if (!lignes.length) return '<div class="asst-vide">Aucun résultat dans le graphe.</div>';
+  const idCol = COLS_ENTITE.find(c => colonnes.includes(c));
+  const hint = idCol ? '<p class="asst-hint">Cliquez une ligne pour afficher le graphe de cet individu.</p>' : '';
+  return hint + '<div class="table-wrap"><table><thead><tr>' +
+    colonnes.map(c => `<th>${echapper(entetes[c] || c)}</th>`).join('') + '</tr></thead><tbody>' +
+    lignes.map(l => {
+      const ident = idCol ? String(l[idCol] || '').replace(/[^A-Za-z0-9_]/g, '') : '';
+      const clic = ident ? ` class="cliquable" onclick="ouvrirGraphe('${ident}')"` : '';
+      return '<tr' + clic + '>' + colonnes.map(c => `<td>${echapper(l[c] ?? '')}</td>`).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+const LEGENDE_G = [
+  ['Apprenant', 'Apprenant'], ['Formation', 'Formation'], ['Competence', 'Compétence'],
+  ['Cours', 'Cours'], ['Enseignant', 'Enseignant'], ['Info', 'Info']
+];
+const FORMES_G = {
+  Info: 'box', Cours: 'diamond', Formation: 'box', Competence: 'hexagon',
+  Apprenant: 'dot', Enseignant: 'dot', Personne: 'dot'
+};
+const FONTES_CLAIRES = new Set(['Cours', 'Apprenant', 'Enseignant', 'Formation', 'Personne',
+  'ParcoursApprentissage', 'Evaluation', 'RessourcePedagogique']);
+const groupesMasques = new Set();
+let reseauIndividu = null;
+let grapheCourant = null;
+let noeudsGraphe = null;
+let identCentre = null;
+
+function initiales(txt) {
+  return String(txt || '?').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
+}
+function couleurGroupe(g) { return COULEURS_G[g] || '#64748b'; }
+function fermerKg() {
+  fermer('modale-graphe');
+  if (reseauIndividu) { reseauIndividu.destroy(); reseauIndividu = null; }
+}
+
+function htmlFiche(g) {
+  const types = g.types || [];
+  const typeP = types[0] || 'Entité';
+  const props = (g.fiche || []).map(p => {
+    const lab = PREDS_FR[p.predicat] || p.predicat;
+    const val = echapper(p.valeur);
+    const corps = p.predicat === 'email' && String(p.valeur).includes('@')
+      ? `<a href="mailto:${echapper(p.valeur)}">${val}</a>`
+      : (p.cible ? `<button type="button" class="kg-lien" data-ident="${echapper(p.cible)}">${val}</button>` : `<b>${val}</b>`);
+    return `<li><span>${echapper(lab)}</span>${corps}</li>`;
+  }).join('');
+  return `
+    <div class="kg-identite">
+      <span class="kg-avatar kg-avatar-lg" style="background:${couleurGroupe(typeP)}">${echapper(initiales(g.label))}</span>
+      <h3>${echapper(g.label || g.id)}</h3>
+      <p class="kg-identite-id">${echapper(g.id)}</p>
+      <div class="kg-badges">${types.map(t =>
+        `<span class="kg-badge" style="--kg:${couleurGroupe(t)}">${echapper(t)}</span>`).join('') || '<span class="kg-badge">Entité</span>'}</div>
+    </div>
+    <h4 class="kg-fiche-titre">Propriétés</h4>
+    <ul class="kg-props">${props || '<li class="kg-vide-prop">Aucune propriété littérale</li>'}</ul>`;
+}
+
+async function ouvrirGraphe(ident) {
+  if (!ident) return;
+  identCentre = ident;
+  ouvrir('modale-graphe');
+  document.getElementById('g-titre').textContent = ident;
+  document.getElementById('g-sous').textContent = 'Chargement des relations RDF…';
+  document.getElementById('g-avatar').textContent = initiales(ident);
+  document.getElementById('g-badges-entete').innerHTML = '';
+  document.getElementById('g-fiche').innerHTML = '<p class="kg-chargement">Chargement de la fiche…</p>';
+  document.getElementById('g-reseau').innerHTML = '';
+  document.getElementById('g-counts').textContent = '—';
+  document.getElementById('g-fermer').focus();
+  try {
+    const g = await api('/api/graphe/' + encodeURIComponent(ident));
+    grapheCourant = g;
+    const typeP = (g.types || [])[0] || 'Entité';
+    document.getElementById('g-titre').textContent = g.label || ident;
+    document.getElementById('g-sous').textContent = 'Fiche d’entité et relations dans l’ontologie EduPath';
+    document.getElementById('g-avatar').textContent = initiales(g.label || ident);
+    document.getElementById('g-avatar').style.background = couleurGroupe(typeP);
+    document.getElementById('g-badges-entete').innerHTML = (g.types || []).map(t =>
+      `<span class="kg-badge" style="--kg:${couleurGroupe(t)}">${echapper(t)}</span>`).join('');
+    document.getElementById('g-fiche').innerHTML = htmlFiche(g);
+    document.getElementById('g-counts').textContent =
+      `${(g.noeuds || []).length} nœud(s) · ${(g.aretes || []).length} relation(s)`;
+    dessinerGrapheIndividu(g);
+  } catch (e) {
+    document.getElementById('g-fiche').innerHTML = `<p class="kg-vide-prop">${echapper(e.message)}</p>`;
+    toast(e.message, true);
+  }
+}
+
+function dessinerGrapheIndividu(g) {
+  const el = document.getElementById('g-reseau');
+  document.getElementById('g-legende').innerHTML = LEGENDE_G.map(([k, lab]) =>
+    `<button type="button" class="kg-leg-item${groupesMasques.has(k) ? ' off' : ''}" data-groupe="${k}" aria-pressed="${groupesMasques.has(k) ? 'false' : 'true'}">
+      <i style="background:${couleurGroupe(k)}"></i>${lab}</button>`).join('');
+  if (typeof vis === 'undefined') {
+    el.innerHTML = '<div class="vide">Bibliothèque vis-network non chargée (connexion internet requise).</div>';
+    return;
+  }
+  if (reseauIndividu) { reseauIndividu.destroy(); reseauIndividu = null; }
+  const animer = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  noeudsGraphe = new vis.DataSet((g.noeuds || []).map(n => {
+    const bg = couleurGroupe(n.groupe);
+    return {
+      id: n.id,
+      label: String(n.label || n.id).length > 28 ? String(n.label).slice(0, 26) + '…' : (n.label || n.id),
+      title: (n.groupe || 'Entité') + ' — ' + (n.label || n.id),
+      groupe: n.groupe,
+      hidden: groupesMasques.has(n.groupe),
+      color: {
+        background: bg,
+        border: n.centre ? '#D90429' : '#ffffff',
+        highlight: { background: bg, border: '#D90429' },
+        hover: { background: bg, border: '#0B1F3A' }
+      },
+      font: { color: FONTES_CLAIRES.has(n.groupe) ? '#ffffff' : '#1c2533', size: n.centre ? 15 : 12, face: 'Inter, Manrope, sans-serif' },
+      shape: FORMES_G[n.groupe] || 'dot',
+      size: n.centre ? 32 : (n.groupe === 'Info' ? 18 : 16),
+      borderWidth: n.centre ? 4 : 2,
+      shadow: { enabled: true, size: n.centre ? 12 : 6, x: 0, y: 2, color: 'rgba(11,31,58,.16)' }
+    };
+  }));
+  const edges = new vis.DataSet((g.aretes || []).map(e => ({
+    from: e.from, to: e.to, label: PREDS_FR[e.label] || e.label, arrows: { to: { enabled: true, scaleFactor: .7 } },
+    font: { size: 11, color: '#315A85', strokeWidth: 4, strokeColor: '#ffffff', face: 'Inter, sans-serif' },
+    color: { color: '#b7c4d4', highlight: '#D90429', hover: '#0B1F3A' },
+    width: 1.3, smooth: { type: 'continuous', roundness: .28 }
+  })));
+  reseauIndividu = new vis.Network(el, { nodes: noeudsGraphe, edges }, {
+    physics: {
+      barnesHut: { gravitationalConstant: -3600, springLength: 150, springConstant: .035, damping: .32 },
+      stabilization: { iterations: 90 }
+    },
+    interaction: { hover: true, tooltipDelay: 80, zoomView: true, dragView: true, navigationButtons: false, keyboard: false },
+    nodes: { margin: 8 },
+    edges: { selectionWidth: 2 }
+  });
+  reseauIndividu.once('stabilizationIterationsDone', () => {
+    reseauIndividu.fit({ animation: animer ? { duration: 280, easingFunction: 'easeInOutQuad' } : false });
+  });
+  reseauIndividu.on('doubleClick', params => {
+    const id = params.nodes && params.nodes[0];
+    if (!id || String(id).startsWith('lit_') || id === identCentre) return;
+    ouvrirGraphe(id);
+  });
+}
+
+function appliquerFiltreGroupe(groupe) {
+  if (groupesMasques.has(groupe)) groupesMasques.delete(groupe);
+  else groupesMasques.add(groupe);
+  if (noeudsGraphe) {
+    const maj = noeudsGraphe.get().map(n => ({ id: n.id, hidden: groupesMasques.has(n.groupe) }));
+    noeudsGraphe.update(maj);
+  }
+  document.querySelectorAll('#g-legende .kg-leg-item').forEach(b => {
+    const off = groupesMasques.has(b.dataset.groupe);
+    b.classList.toggle('off', off);
+    b.setAttribute('aria-pressed', off ? 'false' : 'true');
+  });
+}
+
+document.getElementById('modale-graphe').addEventListener('click', e => {
+  if (e.target.id === 'modale-graphe') fermerKg();
+});
+document.getElementById('g-fermer').addEventListener('click', fermerKg);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('modale-graphe').classList.contains('ouverte')) fermerKg();
+});
+document.getElementById('g-legende').addEventListener('click', e => {
+  const b = e.target.closest('.kg-leg-item');
+  if (b) appliquerFiltreGroupe(b.dataset.groupe);
+});
+document.getElementById('g-fiche').addEventListener('click', e => {
+  const b = e.target.closest('[data-ident]');
+  if (b && b.dataset.ident) ouvrirGraphe(b.dataset.ident);
+});
+function kgScale(f) {
+  if (!reseauIndividu) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  reseauIndividu.moveTo({ scale: reseauIndividu.getScale() * f, animation: reduce ? false : { duration: 180, easingFunction: 'easeInOutQuad' } });
+}
+document.getElementById('g-zoom-in').addEventListener('click', () => kgScale(1.25));
+document.getElementById('g-zoom-out').addEventListener('click', () => kgScale(0.8));
+document.getElementById('g-fit').addEventListener('click', () => { if (reseauIndividu) reseauIndividu.fit({ animation: { duration: 250, easingFunction: 'easeInOutQuad' } }); });
+document.getElementById('g-center').addEventListener('click', () => {
+  if (!reseauIndividu || !identCentre) return;
+  reseauIndividu.focus(identCentre, { scale: 1.15, animation: { duration: 250, easingFunction: 'easeInOutQuad' } });
+});
+if (window.ResizeObserver) {
+  new ResizeObserver(() => { if (reseauIndividu) reseauIndividu.redraw(); }).observe(document.getElementById('g-reseau'));
+}
+
+function htmlSparql(sparql) {
+  if (!sparql) return '<span class="sous-titre">—</span>';
+  const liste = Array.isArray(sparql) ? sparql : [sparql];
+  return liste.map(q => `<pre class="code">${colorerSparql(q)}</pre>`).join('');
+}
+
+function bandeauCorrection(originale, corrigee, corrections) {
+  const propre = (corrigee || '').trim();
+  if (!propre || !corrections || !corrections.length) return '';
+  if (propre.localeCompare(originale.trim(), 'fr', { sensitivity: 'accent' }) === 0) return '';
+  return `<p class="asst-interprete">
+    <span>Question comprise</span>
+    <q>${echapper(propre)}</q>
+  </p>`;
+}
+
 async function poser(texte) {
-  const champ = document.getElementById('question');
   if (texte) champ.value = texte;
-  const q = champ.value.trim(); if (!q) return;
-  const zone = document.getElementById('reponse');
-  zone.innerHTML = '<div class="carte vide">Analyse en cours…</div>';
+  const q = champ.value.trim();
+  if (!q) { champ.focus(); return; }
+  btnDemander.classList.add('chargement');
+  btnDemander.disabled = true;
+  btnDemander.setAttribute('aria-busy', 'true');
+  zone.innerHTML = `
+    <div class="asst-loading" role="status">
+      <span class="asst-spinner"></span>
+      <div>
+        <strong>Analyse en cours</strong>
+        <p>Traduction en SPARQL et interrogation de Fuseki…</p>
+      </div>
+    </div>`;
+  zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   try {
     const r = await api('/api/question', 'POST', { question: q });
-    const a = r.analyse;
-    const tokens = a.tokens.map(t => `<span class="tok">${echapper(t.texte)}<small>${echapper(t.lemme)}</small><em>${t.pos}</em></span>`).join('');
-    const entites = a.entites.length ? a.entites.map(e =>
-      `<span class="entite">« ${echapper(e.texte)} » → <b>${e.candidats.map(c => echapper(c.id) + ' <small>(' + c.types.join(', ') + ')</small>').join(' / ')}</b>
+    const a = r.analyse || {};
+    const corr = bandeauCorrection(q, a.question_corrigee, a.corrections || []);
+    const tokens = (a.tokens || []).map(t => `<span class="tok">${echapper(t.texte)}<small>${echapper(t.lemme)}</small><em>${t.pos}</em></span>`).join('');
+    const entites = (a.entites || []).length ? a.entites.map(e =>
+      `<span class="entite">« ${echapper(e.texte)} » → <b>${(e.candidats || []).map(c => echapper(c.id) + ' <small>(' + (c.types || []).join(', ') + ')</small>').join(' / ')}</b>
        ${e.mode !== 'exact' ? '<small> · ' + echapper(e.mode) + '</small>' : ''}</span>`).join('') : '<span class="sous-titre">Aucune entité de l\'ontologie reconnue</span>';
-    const params = Object.entries(a.parametres).filter(([k, v]) => v !== null)
+    const params = Object.entries(a.parametres || {}).filter(([k, v]) => v !== null && typeof v !== 'object')
       .map(([k, v]) => `<span class="badge">${echapper(k)} = ${echapper(v)}</span>`).join(' ');
+    const nRes = (r.resultats || []).length;
+    let corps = '';
+    if (nRes) corps = tableauCliquable(r.colonnes, r.resultats, ENTETES);
+    else if (r.message) corps = '';
+    else if (r.sparql) corps = '<div class="asst-vide">Aucun résultat dans le graphe pour cette question.</div>';
+    else corps = `<div class="asst-vide"><strong>Je n'ai pas compris la question</strong><p>Essayez une suggestion ci-dessus, ou reformulez avec un cours, une personne ou une compétence.</p></div>`;
+    const sous = nRes ? `${nRes} résultat(s) · ${r.duree_ms} ms`
+      : (r.message ? `Action effectuée · ${r.duree_ms} ms` : `${r.duree_ms} ms`);
     zone.innerHTML = `
-      <div class="carte">
-        <h2>Réponse ${r.resultats.length ? `<span class="badge">${r.resultats.length} résultat(s)</span>` : ''}</h2>
-        ${r.sparql ? tableau(r.colonnes, r.resultats, ENTETES)
-                   : '<div class="vide">Je n\'ai pas compris la question. Essayez un des exemples ci-dessus.</div>'}
-      </div>
-      <div class="carte">
-        <h2>Comment la question a été traduite <span class="sous-titre" style="font-size:13px">(${r.duree_ms} ms)</span></h2>
-        <div class="etapes">
-          <div class="etape"><div class="num">1</div><div><h3>Analyse linguistique <span class="outil">spaCy fr_core_news_sm : tokenisation, lemmatisation, POS</span></h3>${tokens}</div></div>
-          <div class="etape"><div class="num">2</div><div><h3>Reconnaissance des entités de l'ontologie <span class="outil">spaCy PhraseMatcher (dictionnaire construit depuis Fuseki) + difflib (fautes de frappe)</span></h3>${entites}
-            ${a.nombres.length ? '<div style="margin-top:6px">Nombres détectés : <b>' + a.nombres.join(', ') + '</b></div>' : ''}</div></div>
-          <div class="etape"><div class="num">3</div><div><h3>Détection de l'intention <span class="outil">règles sur les lemmes + types d'entités</span></h3>
-            <span class="intention">${echapper(a.intention)}</span> ${params}</div></div>
-          <div class="etape"><div class="num">4</div><div><h3>Requête SPARQL générée <span class="outil">gabarit rempli avec les URIs</span></h3>
-            ${r.sparql ? `<pre class="code">${colorerSparql(r.sparql)}</pre>` : '<span class="sous-titre">—</span>'}</div></div>
-          <div class="etape"><div class="num">5</div><div><h3>Exécution sur Fuseki <span class="outil">SPARQLWrapper → résultats JSON</span></h3>
-            ${r.resultats.length} ligne(s) renvoyée(s)</div></div>
-        </div>
-      </div>`;
-  } catch (e) { zone.innerHTML = ''; toast(e.message, true); }
+      <article class="asst-reponse">
+        <header class="asst-reponse-tete">
+          <div class="asst-reponse-titre">
+            <span class="asst-reponse-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 18h.8L8 20.5 11.2 18H19V6H5v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h2>Réponse de l'assistant</h2>
+              <p>${sous}</p>
+            </div>
+          </div>
+          ${nRes ? `<span class="badge">${nRes} résultat(s)</span>` : ''}
+        </header>
+        ${corr}
+        ${r.message ? `<p class="ok asst-msg">${echapper(r.message)}</p>` : ''}
+        ${r.avertissement ? `<p class="ko asst-msg">${echapper(r.avertissement)}</p>` : ''}
+        ${corps}
+        <details class="asst-trace">
+          <summary>Détails de l'analyse NLP et SPARQL</summary>
+          <div class="etapes">
+            <div class="etape"><div class="num">1</div><div><h3>Analyse linguistique <span class="outil">spaCy fr_core_news_sm : tokenisation, lemmatisation, POS</span></h3>${tokens}</div></div>
+            <div class="etape"><div class="num">2</div><div><h3>Reconnaissance des entités de l'ontologie <span class="outil">spaCy PhraseMatcher + difflib</span></h3>${entites}
+              ${(a.nombres || []).length ? '<div style="margin-top:6px">Nombres détectés : <b>' + a.nombres.join(', ') + '</b></div>' : ''}</div></div>
+            <div class="etape"><div class="num">3</div><div><h3>Détection de l'intention <span class="outil">règles sur les lemmes + types d'entités</span></h3>
+              <span class="intention">${echapper(a.intention || 'inconnue')}</span> ${params}</div></div>
+            <div class="etape"><div class="num">4</div><div><h3>Requête SPARQL générée <span class="outil">gabarit rempli avec les URIs</span></h3>
+              ${htmlSparql(r.sparql)}</div></div>
+            <div class="etape"><div class="num">5</div><div><h3>Exécution sur Fuseki <span class="outil">SPARQLWrapper → résultats JSON</span></h3>
+              ${nRes} ligne(s) renvoyée(s)</div></div>
+          </div>
+        </details>
+      </article>`;
+    zone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) {
+    zone.innerHTML = `<div class="asst-erreur" role="alert"><strong>La requête n'a pas abouti</strong><p>${echapper(e.message)}</p></div>`;
+    toast(e.message, true);
+  } finally {
+    btnDemander.classList.remove('chargement');
+    btnDemander.disabled = false;
+    btnDemander.removeAttribute('aria-busy');
+  }
 }
 const qs = new URLSearchParams(location.search).get('q'); if (qs) poser(qs);
 </script>
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js" defer></script>
 {% endblock %}

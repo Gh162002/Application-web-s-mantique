@@ -1,53 +1,258 @@
 {% extends "core/base.html" %}
 {% block titre %}Tableau de bord{% endblock %}
-{% block contenu %}
-<h1>Tableau de bord</h1>
-<p class="sous-titre">EduPath organise les cours, les compétences, les formations et les prérequis pour apprendre progressivement.</p>
-
-<div class="grille g4" id="stats"></div>
-
-<div class="grille g2" style="margin-top:20px">
-  <div class="carte">
-    <h2>Architecture de l'application</h2>
-    <div class="archi">
-      <div class="bloc"><b>Front-end</b><small>Templates Django + JavaScript</small></div><div class="fl">⇄</div>
-      <div class="bloc"><b>Back-end</b><small>Django · API JSON · module NLP spaCy</small></div><div class="fl">⇄</div>
-      <div class="bloc"><b>Fuseki</b><small>Serveur SPARQL (Apache Jena)</small></div><div class="fl">⇠</div>
-      <div class="bloc"><b>Ontologie</b><small>Protégé · OWL · HermiT</small></div>
+{% block bandeau %}
+<section class="hero">
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata"
+         poster="https://images.pexels.com/videos/3209298/free-video-3209298.jpg?auto=compress&amp;cs=tinysrgb&amp;w=1280">
+    <source src="https://videos.pexels.com/video-files/3209298/3209298-hd_1280_720_25fps.mp4" type="video/mp4">
+    <source src="https://videos.pexels.com/video-files/3209298/3209298-sd_640_360_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-voile"></div>
+  <div class="conteneur hero-grid">
+    <div class="hero-inner">
+      <p class="hero-kicker">Portail EduPath · 5TWIN</p>
+      <h1>Former, orienter, recommander.</h1>
+      <p>EduPath relie les cours, les compétences et les parcours dans une ontologie OWL. Posez une question en français, explorez le catalogue ou calculez le chemin le plus court vers un objectif.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/assistant/">Poser une question</a>
+        <a class="btn ghost" href="/cours/">Voir le catalogue</a>
+      </div>
     </div>
-    <p class="sous-titre" style="margin:16px 0 0">Le front appelle l'API en JSON, le back-end génère les requêtes SPARQL
-      et les envoie à Fuseki, qui interroge l'ontologie EduPath (faits déclarés + faits déduits par HermiT).</p>
+    <div class="hero-panneau">
+      <a class="hero-carte" href="/assistant/"><b>Assistant NLP</b><span>Question en français → SPARQL.</span></a>
+      <a class="hero-carte" href="/cours/"><b>Catalogue</b><span>Rechercher, filtrer et gérer les cours.</span></a>
+      <a class="hero-carte" href="/parcours/"><b>Parcours</b><span>Recommandation selon les compétences.</span></a>
+      <a class="hero-carte" href="/graphe/"><b>Graphe</b><span>Visualiser les relations de l’ontologie.</span></a>
+    </div>
   </div>
-  <div class="carte">
-    <h2>Cours par niveau</h2>
-    <div id="niveaux"></div>
-    <div id="sparql-stats"></div>
+</section>
+{% endblock %}
+{% block contenu %}
+<section class="dash" id="dash">
+  <div class="dash-entete">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p class="sous-titre">Individus, relations et flux SPARQL lus dans le graphe EduPath.</p>
+    </div>
+    <div class="dash-entete-meta">
+      <span class="dash-pill" id="dash-source">Lecture du graphe…</span>
+      <span class="dash-pill clair" id="dash-heure"></span>
+      <a class="btn petit" href="/cours/">Explorer les cours</a>
+      <a class="btn sec petit" href="/parcours/">Voir les parcours</a>
+    </div>
   </div>
-</div>
 
-<div class="carte">
-  <h2>Que pouvez-vous faire ?</h2>
-  <div class="grille g3">
-    <div><b>💬 Poser une question</b><br><span class="sous-titre">« Qui enseigne le machine learning ? » → traduit en SPARQL par le module NLP (spaCy).</span></div>
-    <div><b>📚 Gérer les cours</b><br><span class="sous-titre">Ajouter, modifier, supprimer, filtrer et rechercher (CRUD SPARQL).</span></div>
-    <div><b>🧭 Être guidé</b><br><span class="sous-titre">Recommandation de parcours selon les compétences et les prérequis.</span></div>
-  </div>
-</div>
+  <div class="dash-chargement" id="dash-chargement">Chargement des indicateurs…</div>
+  <div id="dash-corps" hidden></div>
+</section>
 {% endblock %}
 {% block script %}
 <script>
-const NOMS = { Cours: 'Cours', Apprenant: 'Apprenants', Enseignant: 'Enseignants', Formation: 'Formations',
-  Competence: 'Compétences', ParcoursApprentissage: 'Parcours', RessourcePedagogique: 'Ressources', Triplets: 'Triplets RDF' };
-api('/api/stats').then(d => {
-  const ordre = ['Cours', 'Apprenant', 'Enseignant', 'Formation', 'Competence', 'ParcoursApprentissage', 'RessourcePedagogique', 'Triplets'];
-  document.getElementById('stats').innerHTML = ordre.map(k =>
-    `<div class="stat"><div class="n">${d.compteurs[k] ?? 0}</div><div class="l">${NOMS[k]}</div></div>`).join('');
-  const max = Math.max(...d.par_niveau.map(n => n.nombre), 1);
-  const ord = { 'Débutant': 0, 'Intermédiaire': 1, 'Avancé': 2 };
-  document.getElementById('niveaux').innerHTML = d.par_niveau.sort((a, b) => ord[a.niveau] - ord[b.niveau]).map(n =>
-    `<div class="barre-niv"><span style="width:110px">${echapper(n.niveau)}</span>
-     <div class="b" style="width:${n.nombre / max * 60}%"></div><b>${n.nombre}</b></div>`).join('');
-  afficherSparql('sparql-stats', d.sparql);
-}).catch(e => toast(e.message, true));
+const heroVideo = document.getElementById('hero-video');
+if (heroVideo) {
+  heroVideo.muted = true;
+  const lancer = () => heroVideo.play().catch(() => {});
+  if (heroVideo.readyState >= 2) lancer();
+  else heroVideo.addEventListener('canplay', lancer, { once: true });
+}
+
+const ICO = {
+  cours: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  users: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm8.5 1.5a3.5 3.5 0 1 0-1.2-6.8M3 20c.6-3 3.2-5 5.5-5s4.9 2 5.5 5m4-5c2 0 4 1.6 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  prof: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V8l8-4 8 4v10M4 18l8 4 8-4M12 8v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  form: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v12H5zM9 7V5h6v2M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  skill: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  path: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h6l3-6 3 4h4M5 8h4l2-3h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10a3 3 0 0 1 3 3v11H8a3 3 0 0 0-3 3V5zm0 0v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  exam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v16H8zM11 8h2M10 12h4M10 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  rdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.2 10.4 16M16 8.2 13.6 16M8.3 7h7.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  front: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16M8 14h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v4H5zm0 6h14v4H5zM8 9h2M8 15h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  fuse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v4M8 8h8l-1.5 10h-5L8 8zm0 0L6 6m10 2 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  onto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.4"/><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M11 8 7.4 15M13 8l3.6 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  ask: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h.8L8 20.5 11.2 18H19V6H5v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  graph: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="14" r="2.2"/><path d="M8 11 11 7.5M13.5 8l3 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  sparql: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11M5 6h1M8 12h11M5 12h1M8 18h8M5 18h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+
+function n(v) { return Number(v || 0); }
+function pct(part, total) { return total ? Math.round((part / total) * 100) : 0; }
+
+function kpi(cle, label, ico, href) {
+  const v = window._stats.compteurs[cle] ?? 0;
+  const lien = href ? `href="${href}"` : '';
+  const tag = href ? 'a' : 'div';
+  return `<${tag} class="dash-kpi" ${lien}>
+    <span class="dash-kpi-ico">${ICO[ico]}</span>
+    <span class="dash-kpi-n">${v}</span>
+    <span class="dash-kpi-l">${label}</span>
+  </${tag}>`;
+}
+
+function barresNiveau(liste) {
+  const max = Math.max(...liste.map(x => n(x.nombre)), 1);
+  const total = liste.reduce((s, x) => s + n(x.nombre), 0);
+  const ordre = { 'Débutant': 0, 'Intermédiaire': 1, 'Avancé': 2 };
+  return liste.slice().sort((a, b) => (ordre[a.niveau] ?? 9) - (ordre[b.niveau] ?? 9)).map(x => {
+    const nb = n(x.nombre);
+    const p = pct(nb, total);
+    const w = (nb / max) * 100;
+    return `<div class="dash-barre" title="${echapper(x.niveau)} : ${nb} cours (${p} %)">
+      <span class="dash-barre-lab">${echapper(x.niveau)}</span>
+      <span class="dash-barre-track"><i style="--w:${w}%"></i></span>
+      <span class="dash-barre-val">${nb}<small>${p} %</small></span>
+    </div>`;
+  }).join('');
+}
+
+function donutTypes(liste) {
+  const map = Object.fromEntries((liste || []).map(t => [t.type, n(t.nombre)]));
+  const prat = map.CoursPratique || 0;
+  const theo = map.CoursTheorique || 0;
+  const total = prat + theo;
+  if (!total) return '<p class="vide">Aucun type de cours dans le graphe.</p>';
+  const a = prat / total * 360;
+  return `<div class="dash-donut-wrap">
+    <div class="dash-donut" style="background: conic-gradient(var(--red) 0 ${a}deg, var(--navy) ${a}deg 360deg)" title="Répartition réelle des types de cours">
+      <div class="dash-donut-trou"><b>${total}</b><span>cours</span></div>
+    </div>
+    <ul class="dash-legende">
+      <li><i class="rouge"></i>Pratique <b>${prat}</b> · ${pct(prat, total)} %</li>
+      <li><i class="navy"></i>Théorique <b>${theo}</b> · ${pct(theo, total)} %</li>
+    </ul>
+  </div>`;
+}
+
+function barresFormation(liste) {
+  const rows = (liste || []).slice().sort((a, b) => n(b.nombre) - n(a.nombre));
+  if (!rows.length) return '<p class="vide">Aucun apprenant dans le graphe.</p>';
+  const max = Math.max(...rows.map(x => n(x.nombre)), 1);
+  const total = rows.reduce((s, x) => s + n(x.nombre), 0);
+  return rows.map(x => {
+    const nb = n(x.nombre);
+    return `<div class="dash-barre compact" title="${echapper(x.label)} : ${nb} apprenant(s)">
+      <span class="dash-barre-lab">${echapper(x.label)}</span>
+      <span class="dash-barre-track"><i style="--w:${(nb / max) * 100}%"></i></span>
+      <span class="dash-barre-val">${nb}<small>${pct(nb, total)} %</small></span>
+    </div>`;
+  }).join('');
+}
+
+function explorer() {
+  const items = [
+    { href: '/cours/', ico: 'cours', t: 'Cours', d: 'Catalogue, filtres et CRUD SPARQL' },
+    { href: '/parcours/', ico: 'path', t: 'Parcours', d: 'Recommandation selon les compétences' },
+    { href: '/personnes/', ico: 'users', t: 'Communauté', d: 'Apprenants et enseignants' },
+    { href: '/graphe/', ico: 'graph', t: 'Graphe', d: 'Individus et relations de l’ontologie' },
+    { href: '/sparql/', ico: 'sparql', t: 'SPARQL', d: 'Console de requêtes et inférence' },
+    { href: '/assistant/', ico: 'ask', t: 'Assistant', d: 'Question en français → SPARQL' }
+  ];
+  return items.map(i => `<a class="dash-ex" href="${i.href}">
+    <span class="dash-kpi-ico">${ICO[i.ico]}</span>
+    <b>${i.t}</b><span>${i.d}</span>
+  </a>`).join('');
+}
+
+function architecture(triplets) {
+  const noeuds = [
+    { ico: 'front', t: 'Front-end', d: 'Templates Django + JavaScript', flux: 'JSON' },
+    { ico: 'back', t: 'Back-end', d: 'Django · API JSON · spaCy', flux: 'SPARQL' },
+    { ico: 'fuse', t: 'Fuseki', d: 'Apache Jena · /edupath', flux: 'TTL' },
+    { ico: 'onto', t: 'Ontologie', d: 'Protégé · OWL · HermiT', flux: '' }
+  ];
+  return `<div class="dash-flow" role="img" aria-label="Flux Front-end, Back-end, Fuseki, Ontologie">
+    ${noeuds.map((n, i) => `
+      <article class="dash-node">
+        <span class="dash-kpi-ico">${ICO[n.ico]}</span>
+        <h3>${n.t}</h3>
+        <p>${n.d}</p>
+      </article>
+      ${i < 3 ? `<div class="dash-arrow" aria-hidden="true"><span>${n.flux}</span><svg viewBox="0 0 48 12"><path d="M0 6h40m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>` : ''}
+    `).join('')}
+  </div>
+  <div class="dash-rdf-line">
+    <span class="dash-kpi-ico">${ICO.rdf}</span>
+    <div>
+      <b>Base de connaissances RDF</b>
+      <p>Fuseki interroge les faits déclarés et les faits déduits par HermiT (${triplets} triplets).</p>
+    </div>
+  </div>`;
+}
+
+Promise.all([api('/api/stats'), api('/api/statut')]).then(([d, s]) => {
+  window._stats = d;
+  const c = d.compteurs;
+  document.getElementById('dash-source').innerHTML = s.source === 'fuseki'
+    ? '<span class="point ok"></span>Connecté à Fuseki'
+    : '<span class="point local"></span>Mode local (rdflib)';
+  document.getElementById('dash-heure').textContent = 'Lu le ' + new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+
+  document.getElementById('dash-corps').innerHTML = `
+    <div class="dash-kpis">
+      <a class="dash-rdf" href="/graphe/">
+        <span class="dash-kpi-ico">${ICO.rdf}</span>
+        <span class="dash-kpi-n">${c.Triplets ?? 0}</span>
+        <span class="dash-kpi-l">Triplets RDF</span>
+        <p>Faits déclarés et inférés (HermiT) dans le graphe par défaut.</p>
+      </a>
+      ${kpi('Cours', 'Cours', 'cours', '/cours/')}
+      ${kpi('Apprenant', 'Apprenants', 'users', '/personnes/')}
+      ${kpi('Enseignant', 'Enseignants', 'prof', '/personnes/')}
+      ${kpi('Formation', 'Formations', 'form', '/personnes/')}
+      ${kpi('Competence', 'Compétences', 'skill', '/parcours/')}
+      ${kpi('ParcoursApprentissage', 'Parcours', 'path', '/parcours/')}
+      ${kpi('RessourcePedagogique', 'Ressources', 'book', '/graphe/')}
+      ${kpi('Evaluation', 'Évaluations', 'exam', '/graphe/')}
+    </div>
+
+    <div class="dash-grid-principale">
+      <article class="carte dash-carte">
+        <div class="dash-carte-tete">
+          <h2>Architecture sémantique</h2>
+          <span class="dash-pill clair">Flux réel de l’application</span>
+        </div>
+        ${architecture(c.Triplets ?? 0)}
+      </article>
+      <div class="dash-col">
+        <article class="carte dash-carte">
+          <div class="dash-carte-tete">
+            <h2>Cours par niveau</h2>
+            <span class="dash-pill clair">${c.Cours ?? 0} au total</span>
+          </div>
+          <div class="dash-barres">${barresNiveau(d.par_niveau || [])}</div>
+        </article>
+        <article class="carte dash-carte">
+          <div class="dash-carte-tete">
+            <h2>Types de cours</h2>
+          </div>
+          ${donutTypes(d.par_type || [])}
+        </article>
+      </div>
+    </div>
+
+    <div class="dash-grid-bas">
+      <article class="carte dash-carte">
+        <div class="dash-carte-tete">
+          <h2>Apprenants par formation</h2>
+          <span class="dash-pill clair">${c.Apprenant ?? 0} apprenants</span>
+        </div>
+        <div class="dash-barres">${barresFormation(d.par_formation || [])}</div>
+      </article>
+      <article class="carte dash-carte">
+        <div class="dash-carte-tete">
+          <h2>Explorer l’écosystème</h2>
+        </div>
+        <div class="dash-explorer">${explorer()}</div>
+      </article>
+    </div>
+    <div id="sparql-stats"></div>`;
+
+  document.getElementById('dash-chargement').hidden = true;
+  document.getElementById('dash-corps').hidden = false;
+  afficherSparql('sparql-stats', d.sparql, 'Voir les requêtes SPARQL du tableau de bord');
+}).catch(e => {
+  document.getElementById('dash-chargement').textContent = e.message;
+  toast(e.message, true);
+});
 </script>
 {% endblock %}

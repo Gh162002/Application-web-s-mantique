@@ -73,11 +73,20 @@ const valeursCochees = nom => [...document.querySelectorAll(`input[name="${nom}"
 function ouvrir(id) { document.getElementById(id).classList.add('ouverte'); }
 function fermer(id) { document.getElementById(id).classList.remove('ouverte'); }
 
-/* Indicateur de la source de données (Fuseki ou graphe local) dans le menu */
+const navToggle = document.getElementById('nav-toggle');
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    const ouverte = document.querySelector('.navbar').classList.toggle('ouverte');
+    navToggle.setAttribute('aria-expanded', ouverte ? 'true' : 'false');
+  });
+}
+
+/* Indicateur de la source de données (Fuseki ou graphe local) dans la barre supérieure */
 api('/api/statut').then(s => {
   const el = document.getElementById('source');
   if (!el) return;
+  el.title = s.endpoint || '';
   el.innerHTML = s.source === 'fuseki'
-    ? `<span class="point ok"></span><b>Connecté à Fuseki</b>${echapper(s.endpoint)}`
-    : `<span class="point local"></span><b>Mode local (rdflib)</b>Fuseki injoignable : ${echapper(s.endpoint)}`;
+    ? `<span class="point ok"></span><b>Connecté à Fuseki</b>`
+    : `<span class="point local"></span><b>Mode local (rdflib)</b>`;
 }).catch(() => {});

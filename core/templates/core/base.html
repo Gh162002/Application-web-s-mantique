@@ -5,33 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EduPath — {% block titre %}{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/style.css' %}?v=15">
   {% block tete %}{% endblock %}
 </head>
-<body>
+<body class="{% block classe_corps %}{% endblock %}">
 {% csrf_token %}
-<div class="app">
-  <aside class="sidebar">
-    <div class="logo">Edu<span>Path</span></div>
-    <p class="slogan">Ontologie de l'éducation et de la formation</p>
-    <nav class="nav">
-      <a href="/" class="{% if page == 'accueil' %}actif{% endif %}"><span class="ico">🏠</span>Tableau de bord</a>
-      <a href="/assistant/" class="{% if page == 'assistant' %}actif{% endif %}"><span class="ico">💬</span>Assistant (NLP)</a>
-      <a href="/cours/" class="{% if page == 'cours' %}actif{% endif %}"><span class="ico">📚</span>Cours</a>
-      <a href="/personnes/" class="{% if page == 'personnes' %}actif{% endif %}"><span class="ico">👥</span>Apprenants &amp; enseignants</a>
-      <a href="/parcours/" class="{% if page == 'parcours' %}actif{% endif %}"><span class="ico">🧭</span>Recommandation</a>
-      <a href="/graphe/" class="{% if page == 'graphe' %}actif{% endif %}"><span class="ico">🕸️</span>Graphe</a>
-      <a href="/sparql/" class="{% if page == 'sparql' %}actif{% endif %}"><span class="ico">⌨️</span>Console SPARQL</a>
+
+<header class="navbar">
+  <div class="conteneur navbar-inner">
+    <a class="brand" href="/" aria-label="EduPath — accueil">
+      <span class="brand-mark" aria-hidden="true">EP</span>
+      <span class="brand-text">
+        EduPath
+        <small>Éducation &amp; formation</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="/" class="{% if page == 'accueil' %}actif{% endif %}"{% if page == 'accueil' %} aria-current="page"{% endif %}>Accueil</a>
+      <a href="/assistant/" class="{% if page == 'assistant' %}actif{% endif %}"{% if page == 'assistant' %} aria-current="page"{% endif %}>Assistant</a>
+      <a href="/cours/" class="{% if page == 'cours' %}actif{% endif %}"{% if page == 'cours' %} aria-current="page"{% endif %}>Cours</a>
+      <a href="/personnes/" class="{% if page == 'personnes' %}actif{% endif %}"{% if page == 'personnes' %} aria-current="page"{% endif %}>Communauté</a>
+      <a href="/parcours/" class="{% if page == 'parcours' %}actif{% endif %}"{% if page == 'parcours' %} aria-current="page"{% endif %}>Parcours</a>
+      <a href="/graphe/" class="{% if page == 'graphe' %}actif{% endif %}"{% if page == 'graphe' %} aria-current="page"{% endif %}>Graphe</a>
+      <a href="/sparql/" class="{% if page == 'sparql' %}actif{% endif %}"{% if page == 'sparql' %} aria-current="page"{% endif %}>SPARQL</a>
     </nav>
-    <div class="source" id="source"><span class="point"></span>Connexion…</div>
-  </aside>
-  <main>
+  </div>
+</header>
+
+{% block bandeau %}{% endblock %}
+
+<main>
+  <div class="conteneur page">
     {% block contenu %}{% endblock %}
-  </main>
-</div>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied-inner">
+    <div class="pied-id">
+      <div class="brand pied-brand">
+        <span class="brand-mark" aria-hidden="true">EP</span>
+        <span class="brand-text">EduPath<small>Éducation &amp; formation</small></span>
+      </div>
+      <p>Plateforme d’orientation pédagogique : reliez cours, compétences et parcours grâce à une ontologie OWL, SPARQL et un assistant NLP.</p>
+    </div>
+    <div>
+      <h3>Explorer</h3>
+      <a href="/assistant/">Assistant en langage naturel</a>
+      <a href="/cours/">Catalogue des cours</a>
+      <a href="/parcours/">Recommandation de parcours</a>
+    </div>
+    <div>
+      <h3>Projet</h3>
+      <ul class="pied-tags">
+        <li>5TWIN</li>
+        <li>Django</li>
+        <li>Fuseki</li>
+        <li>spaCy</li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <span>© 2026 EduPath — Tous droits réservés</span>
+    <div class="source" id="source"><span class="point"></span>Connexion…</div>
+  </div>
+</footer>
+
 <div id="toast"></div>
-<script src="{% static 'core/app.js' %}"></script>
+<script src="{% static 'core/app.js' %}?v=3"></script>
 {% block script %}{% endblock %}
 </body>
 </html>

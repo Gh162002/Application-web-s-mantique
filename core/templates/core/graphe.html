@@ -12,17 +12,17 @@
 {% endblock %}
 {% block script %}
 <script>
-const COULEURS = { Cours: '#2f6b45', Apprenant: '#e07b39', Enseignant: '#c0392b', Formation: '#2e6fa7',
-                   Competence: '#8e6bbf', Programme: '#6b756f', ParcoursApprentissage: '#d4a017' };
+const COULEURS = { Cours: '#0b1c33', Apprenant: '#c8102e', Enseignant: '#1c3a63', Formation: '#2e6fa7',
+                   Competence: '#c9a227', Programme: '#5a6a7a', ParcoursApprentissage: '#8e6bbf' };
 document.getElementById('legende').innerHTML = Object.entries(COULEURS).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
 api('/api/graphe').then(g => {
   afficherSparql('sp', g.sparql);
   if (typeof vis === 'undefined') { document.getElementById('reseau').innerHTML = '<div class="vide">Bibliothèque vis-network non chargée (connexion internet requise).</div>'; return; }
   const nodes = new vis.DataSet(g.noeuds.map(n => ({ id: n.id, label: n.label.length > 28 ? n.label.slice(0, 26) + '…' : n.label, title: n.groupe + ' : ' + n.label,
-    color: { background: COULEURS[n.groupe] || '#999', border: '#fff' }, font: { color: '#23302a', size: 13 }, shape: 'dot',
+    color: { background: COULEURS[n.groupe] || '#999', border: '#fff' }, font: { color: '#1c2533', size: 13 }, shape: 'dot',
     size: n.groupe === 'Cours' ? 16 : 11 })));
   const edges = new vis.DataSet(g.aretes.map(e => ({ from: e.from, to: e.to, label: e.label, arrows: 'to',
-    font: { size: 9, color: '#6b756f', strokeWidth: 0 }, color: { color: '#c9c1ae' } })));
+    font: { size: 9, color: '#5a6a7a', strokeWidth: 0 }, color: { color: '#c5d0dc' } })));
   new vis.Network(document.getElementById('reseau'), { nodes, edges },
     { physics: { barnesHut: { gravitationalConstant: -9000, springLength: 140 } }, interaction: { hover: true } });
 }).catch(e => toast(e.message, true));

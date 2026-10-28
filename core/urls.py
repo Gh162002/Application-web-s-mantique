@@ -23,6 +23,7 @@ urlpatterns = [
     path("api/question", v.api_question),
     path("api/recommandation", v.api_recommandation),
     path("api/graphe", v.api_graphe),
+    path("api/graphe/<str:ident>", v.api_graphe_individu),
     path("api/console", v.api_console),
     path("api/regles", v.api_regles),
 ]

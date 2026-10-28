@@ -145,20 +145,68 @@ def api_enseignant_detail(request, ident):
 @require_http_methods(["POST"])
 @api
 def api_question(request):
-    """Module NLP : question en langage naturel -> SPARQL -> résultats."""
+    """Module NLP : question en langage naturel -> SPARQL -> résultats (lecture ou CRUD)."""
     question = (_corps(request).get("question") or "").strip()
     if not question:
         raise ValueError("Posez une question.")
     t0 = time.time()
     traduction = traducteur().traduire(question)
-    colonnes, lignes = [], []
-    if traduction["sparql"]:
-        colonnes, lignes = sparql_client.select(traduction["sparql"])
+    colonnes, lignes, message, avertissement = [], [], "", ""
+    sparql = traduction.get("sparql")
+    action = traduction.get("action")
+    if action:
+        if action["type"] == "erreur":
+            raise ValueError(action["message"])
+        ident, requetes, message, avertissement, sparql = _executer_action(action)
+        colonnes, lignes = sparql_client.select(sparql) if sparql and ident else ([], [])
+        lignes = [{k: (services.court(v) if isinstance(v, str) and v.startswith(services.EDU) else v)
+                   for k, v in l.items()} for l in lignes]
+        return {"question": question, "analyse": traduction["analyse"], "sparql": requetes[0] if requetes else sparql,
+                "colonnes": colonnes, "resultats": lignes, "message": message, "avertissement": avertissement,
+                "duree_ms": int((time.time() - t0) * 1000)}
+    if sparql:
+        colonnes, lignes = sparql_client.select(sparql)
         lignes = [{k: (services.court(v) if isinstance(v, str) and v.startswith(services.EDU) else v)
                    for k, v in l.items()} for l in lignes]
     return {"question": question, "analyse": traduction["analyse"],
-            "sparql": traduction["sparql"], "colonnes": colonnes, "resultats": lignes,
+            "sparql": sparql, "colonnes": colonnes, "resultats": lignes,
             "duree_ms": int((time.time() - t0) * 1000)}
+
+
+def _executer_action(action):
+    from .nlp.traducteur import PREFIXES
+    t = action["type"]
+    avertissement = action.get("avertissement") or ""
+    if t == "creer_apprenant":
+        ident, requetes = services.creer_personne(action["donnees"], "Apprenant")
+        traducteur(recharger=True)
+        lecture = PREFIXES + (
+            f"SELECT ?apprenant ?nom ?email ?formation WHERE {{\n"
+            f"  BIND(edu:{ident} AS ?apprenant)\n"
+            f"  ?apprenant edu:nom ?nom .\n"
+            f"  OPTIONAL {{ ?apprenant edu:email ?email }}\n"
+            f"  OPTIONAL {{ ?apprenant edu:suitFormation ?formation }}\n}}")
+        return ident, requetes, f"Apprenant « {action['donnees']['nom']} » ajouté.", avertissement, lecture
+    if t == "creer_enseignant":
+        ident, requetes = services.creer_personne(action["donnees"], "Enseignant")
+        traducteur(recharger=True)
+        lecture = PREFIXES + (
+            f"SELECT ?enseignant ?nom ?email WHERE {{\n"
+            f"  BIND(edu:{ident} AS ?enseignant) ?enseignant edu:nom ?nom .\n"
+            f"  OPTIONAL {{ ?enseignant edu:email ?email }}\n}}")
+        return ident, requetes, f"Enseignant « {action['donnees']['nom']} » ajouté.", avertissement, lecture
+    if t == "creer_cours":
+        ident, requetes = services.creer_cours(action["donnees"])
+        traducteur(recharger=True)
+        lecture = PREFIXES + (
+            f"SELECT ?cours ?titre ?niveau ?duree WHERE {{\n"
+            f"  BIND(edu:{ident} AS ?cours) ?cours edu:titre ?titre ; edu:niveau ?niveau ; edu:duree ?duree .\n}}")
+        return ident, requetes, f"Cours « {action['donnees']['titre']} » ajouté.", avertissement, lecture
+    if t == "supprimer":
+        requetes = services.supprimer_individu(action["ident"])
+        traducteur(recharger=True)
+        return action["ident"], requetes, f"{action['classe']} « {action.get('label') or action['ident']} » supprimé.", "", None
+    raise ValueError("Action non reconnue.")
 
 
 @api
@@ -170,6 +218,12 @@ def api_recommandation(request):
 @api
 def api_graphe(request):
     g, q = services.graphe()
+    return {**g, "sparql": [q]}
+
+
+@api
+def api_graphe_individu(request, ident):
+    g, q = services.graphe_individu(ident)
     return {**g, "sparql": [q]}
 
 

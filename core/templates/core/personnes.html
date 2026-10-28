@@ -6,12 +6,12 @@
   <i>Apprenant ≡ Personne ⊓ suitFormation min 1 Formation</i>.</p>
 
 <div class="carte">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <div class="entete-page" style="align-items:center">
     <h2 style="margin:0">Apprenants</h2>
-    <div style="display:flex;gap:8px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
       <input id="a-q" placeholder="Rechercher un nom…" style="width:200px">
       <select id="a-formation" style="width:230px"></select>
-      <button class="btn orange" onclick="nouvelApprenant()">+ Apprenant</button>
+      <button class="btn" onclick="nouvelApprenant()">+ Apprenant</button>
     </div>
   </div>
   <div id="apprenants" style="margin-top:14px"></div>
@@ -19,7 +19,7 @@
 </div>
 
 <div class="carte">
-  <div style="display:flex;justify-content:space-between;align-items:center">
+  <div class="entete-page" style="align-items:center">
     <h2 style="margin:0">Enseignants</h2>
     <button class="btn orange" onclick="nouvelEnseignant()">+ Enseignant</button>
   </div>
