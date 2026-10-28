@@ -523,10 +523,15 @@ function htmlSparql(sparql) {
   return liste.map(q => `<pre class="code">${colorerSparql(q)}</pre>`).join('');
 }
 
-function bandeauCorrection(originale, corrigee, corrections) {
+function ecrireCorrection(originale, corrigee) {
   const propre = (corrigee || '').trim();
-  if (!propre || !corrections || !corrections.length) return '';
-  if (propre.localeCompare(originale.trim(), 'fr', { sensitivity: 'accent' }) === 0) return '';
+  if (!propre) return '';
+  const meme = propre.localeCompare(originale.trim(), 'fr', { sensitivity: 'accent' }) === 0;
+  if (meme) return '';
+  champ.value = propre;
+  champ.classList.remove('asst-corrige');
+  void champ.offsetWidth;
+  champ.classList.add('asst-corrige');
   return `<p class="asst-interprete">
     <span>Question comprise</span>
     <q>${echapper(propre)}</q>
@@ -552,7 +557,7 @@ async function poser(texte) {
   try {
     const r = await api('/api/question', 'POST', { question: q });
     const a = r.analyse || {};
-    const corr = bandeauCorrection(q, a.question_corrigee, a.corrections || []);
+    const corr = ecrireCorrection(q, a.question_corrigee);
     const tokens = (a.tokens || []).map(t => `<span class="tok">${echapper(t.texte)}<small>${echapper(t.lemme)}</small><em>${t.pos}</em></span>`).join('');
     const entites = (a.entites || []).length ? a.entites.map(e =>
       `<span class="entite">« ${echapper(e.texte)} » → <b>${(e.candidats || []).map(c => echapper(c.id) + ' <small>(' + (c.types || []).join(', ') + ')</small>').join(' / ')}</b>

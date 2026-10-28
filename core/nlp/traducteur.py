@@ -111,11 +111,19 @@ VOCAB_CORRECTION = sorted(
 FAUTES_FREQ = {
     "duno": "donne", "dunne": "donne", "done": "donne", "don": "donne", "donnes": "donne",
     "estudiant": "etudiant", "estudiants": "etudiants", "estudian": "etudiant",
-    "etudian": "etudiant", "etudient": "etudiants", "studient": "etudiant",
+    "estudia": "etudiant", "estudent": "etudiant", "student": "etudiant",
+    "students": "etudiants", "etudian": "etudiant", "etudient": "etudiants",
+    "studient": "etudiant", "etudiens": "etudiants",
     "ensigne": "enseigne", "enseingne": "enseigne", "ensegne": "enseigne",
     "combie": "combien", "combiens": "combien", "qels": "quels", "qel": "quel",
     "avence": "avance", "avanves": "avances",
 }
+
+MOTS_METIER = (
+    "etudiant", "etudiants", "apprenant", "apprenants",
+    "enseignant", "enseignants", "donne", "donner", "combien",
+    "cours", "competence", "competences", "enseigne",
+)
 
 
 def decouper_camelcase(nom):
@@ -237,7 +245,9 @@ class TraducteurSPARQL:
                 if forme in vocab or any(forme.startswith(v) or v.startswith(forme) for v in CLASSES if len(v) >= 6):
                     corriges.append(mot)
                     continue
-                proche = get_close_matches(forme, vocab, n=1, cutoff=0.78)
+                proche = get_close_matches(forme, MOTS_METIER, n=1, cutoff=0.70)
+                if not proche:
+                    proche = get_close_matches(forme, vocab, n=1, cutoff=0.78)
                 if proche and proche[0] != forme:
                     neuf = proche[0]
             if neuf and neuf != forme:
@@ -256,6 +266,15 @@ class TraducteurSPARQL:
         texte = re.sub(
             r"\b(donne|donner|montre|montrer|liste|lister|affiche|afficher)\s+(mi|me|mo|mu|moi|mon|ma|mes)\b",
             _mi_vers_les, texte, flags=re.I)
+
+        def _det_classe(m):
+            if not any(c["de"].lower() == m.group(1).lower() for c in corrections):
+                corrections.append({"de": m.group(1), "vers": "les"})
+            return "les " + m.group(2)
+        texte = re.sub(
+            r"\b(mi|me|mo|mu|moi|mon|ma|mes)\s+(etudiants?|apprenants?|enseignants?|cours|competences?)\b",
+            _det_classe, texte, flags=re.I)
+
         def _pluriel(m):
             cible = {"etudiant": "etudiants", "apprenant": "apprenants", "enseignant": "enseignants"}.get(
                 sans_accents(m.group(2)))
@@ -377,12 +396,14 @@ class TraducteurSPARQL:
         nombres = [int(t.text) for t in doc if t.like_num and t.text.isdigit()]
         entites = self._reconnaitre_entites(texte_norm)
 
+        question_affichee = self._presenter(question_corr)
+        meme_texte = question_affichee.strip() == question.strip()
         analyse = {
             "tokens": [{"texte": t.text, "lemme": t.lemma_, "pos": t.pos_} for t in doc if not t.is_punct],
             "entites": entites,
             "nombres": nombres,
             "corrections": corrections,
-            "question_corrigee": self._presenter(question_corr) if corrections else None,
+            "question_corrigee": None if meme_texte else question_affichee,
         }
 
         P = self._premiere(entites, "Apprenant", "Enseignant")
