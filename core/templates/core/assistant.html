@@ -130,7 +130,9 @@
     </div>
   </section>
 </div>
+{% endblock %}
 
+{% block hors_page %}
 <div class="modale kg-modale" id="modale-graphe" role="dialog" aria-modal="true" aria-labelledby="g-titre">
   <div class="kg-boite" role="document" onclick="event.stopPropagation()">
     <header class="kg-entete">
@@ -203,46 +205,72 @@ champ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefau
 
 const btnMicro = document.getElementById('btn-micro');
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const navOpera = /OPR\/|Opera/i.test(navigator.userAgent);
 let recoVocale = null;
 let enEcoute = false;
+let texteFinalVoix = '';
+const placeholderVoix = champ.getAttribute('placeholder');
 
-function etatMicro(actif, titre) {
+if (!SpeechRec || navOpera) {
+  btnMicro.title = 'Dictée vocale : ouvrez Google Chrome ou Microsoft Edge';
+}
+
+function etatMicro(actif) {
   enEcoute = actif;
   btnMicro.classList.toggle('ecoute', actif);
   btnMicro.setAttribute('aria-pressed', actif ? 'true' : 'false');
   btnMicro.setAttribute('aria-label', actif ? 'Arrêter la dictée' : 'Dicter une question');
-  btnMicro.title = titre || (actif ? 'Écoute… cliquez pour arrêter' : 'Dicter une question');
+  btnMicro.title = actif ? 'Écoute… cliquez pour arrêter' : 'Dicter une question';
+  champ.placeholder = actif ? 'Parlez maintenant…' : placeholderVoix;
 }
 
-function basculerVoix() {
-  if (!SpeechRec) {
-    toast('La dictée vocale n’est pas disponible ici. Ouvrez Chrome ou Edge.', true);
+async function basculerVoix(ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (!SpeechRec || navOpera) {
+    toast('La dictée ne fonctionne pas dans ce navigateur. Ouvrez la page dans Google Chrome ou Microsoft Edge.', true);
     return;
   }
-  if (enEcoute && recoVocale) { recoVocale.stop(); return; }
+  if (enEcoute && recoVocale) {
+    try { recoVocale.stop(); } catch (e) {}
+    etatMicro(false);
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('Aucun microphone n’est accessible sur cet appareil.', true);
+    return;
+  }
+  try {
+    const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+    flux.getTracks().forEach(t => t.stop());
+  } catch (e) {
+    toast('Autorisez le microphone : icône cadenas à gauche de l’URL → Microphone → Autoriser.', true);
+    return;
+  }
+  texteFinalVoix = '';
   recoVocale = new SpeechRec();
   recoVocale.lang = 'fr-FR';
   recoVocale.interimResults = true;
-  recoVocale.continuous = false;
+  recoVocale.continuous = true;
   recoVocale.onstart = () => etatMicro(true);
   recoVocale.onerror = e => {
+    if (e.error === 'aborted') return;
     etatMicro(false);
     const msgs = {
-      'not-allowed': 'Autorisez le microphone pour dicter votre question.',
-      'no-speech': 'Aucune parole détectée. Réessayez.',
+      'not-allowed': 'Autorisez le microphone (cadenas à gauche de l’URL).',
+      'no-speech': 'Aucune parole détectée. Cliquez de nouveau et parlez.',
       'audio-capture': 'Aucun microphone n’a été trouvé.',
-      'network': 'La reconnaissance vocale nécessite une connexion.'
+      'network': 'La dictée de Chrome a besoin d’Internet (service Google).'
     };
-    toast(msgs[e.error] || 'Dictée interrompue.', true);
+    toast(msgs[e.error] || ('Dictée interrompue (' + e.error + ').'), true);
   };
   recoVocale.onresult = ev => {
-    let final = '', interim = '';
+    let interim = '';
     for (let i = ev.resultIndex; i < ev.results.length; i++) {
       const t = ev.results[i][0].transcript;
-      if (ev.results[i].isFinal) final += t;
+      if (ev.results[i].isFinal) texteFinalVoix += (texteFinalVoix ? ' ' : '') + t;
       else interim += t;
     }
-    const texte = (final || interim).trim();
+    const texte = (texteFinalVoix + (interim ? ' ' + interim : '')).trim();
     if (texte) champ.value = texte.charAt(0).toUpperCase() + texte.slice(1);
   };
   recoVocale.onend = () => etatMicro(false);
@@ -292,27 +320,67 @@ function fermerKg() {
   if (reseauIndividu) { reseauIndividu.destroy(); reseauIndividu = null; }
 }
 
+const ICO_PROP = {
+  email: '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 6l8 7 8-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  nom: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c.8-3.2 3.4-5 7-5s6.2 1.8 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  enseigne: '<svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zM8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  suitFormation: '<svg viewBox="0 0 24 24"><path d="M4 19h6l3-6 3 4h4M5 8h4l2-3h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  possedeCompetence: '<svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  titre: '<svg viewBox="0 0 24 24"><path d="M5 7h14M12 7v11M8 18h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  niveau: '<svg viewBox="0 0 24 24"><path d="M5 18V10h4v8H5zm5 0V6h4v12h-4zm5 0v-7h4v7h-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  duree: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  defaut: '<svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.2 12h5.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+};
+
+function libelleNoeud(g, id) {
+  const n = (g.noeuds || []).find(x => x.id === id);
+  if (n && n.label && n.label !== id) return n.label;
+  return String(id || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/Competence$/,'');
+}
+
+function htmlValeurFiche(p, g) {
+  const brut = p.cible ? libelleNoeud(g, p.cible) : String(p.valeur ?? '');
+  const txt = echapper(brut);
+  if (p.predicat === 'email' && String(p.valeur).includes('@'))
+    return `<a class="kg-chip" href="mailto:${echapper(p.valeur)}">${txt}</a>`;
+  if (p.cible)
+    return `<button type="button" class="kg-chip kg-lien" data-ident="${echapper(p.cible)}">${txt}</button>`;
+  return `<span class="kg-chip">${txt}</span>`;
+}
+
 function htmlFiche(g) {
   const types = g.types || [];
   const typeP = types[0] || 'Entité';
-  const props = (g.fiche || []).map(p => {
-    const lab = PREDS_FR[p.predicat] || p.predicat;
-    const val = echapper(p.valeur);
-    const corps = p.predicat === 'email' && String(p.valeur).includes('@')
-      ? `<a href="mailto:${echapper(p.valeur)}">${val}</a>`
-      : (p.cible ? `<button type="button" class="kg-lien" data-ident="${echapper(p.cible)}">${val}</button>` : `<b>${val}</b>`);
-    return `<li><span>${echapper(lab)}</span>${corps}</li>`;
-  }).join('');
+  const groupes = {};
+  (g.fiche || []).forEach(p => { (groupes[p.predicat] ||= []).push(p); });
+  const ordre = ['nom', 'email', 'enseigne', 'estEnseignePar', 'suitFormation', 'possedeCompetence',
+    'titre', 'niveau', 'duree', 'codeCours', 'developpeCompetence', 'aPourPrerequis'];
+  const preds = [...ordre.filter(k => groupes[k]), ...Object.keys(groupes).filter(k => !ordre.includes(k))];
+  const idKeys = new Set(['nom', 'email']);
+  const ident = preds.filter(k => idKeys.has(k));
+  const rels = preds.filter(k => !idKeys.has(k));
+  const ligne = k => {
+    const items = groupes[k] || [];
+    const lab = PREDS_FR[k] || k;
+    return `<li class="kg-prop kg-p-${echapper(k)}">
+      <div class="kg-prop-lab">${ICO_PROP[k] || ICO_PROP.defaut}<span>${echapper(lab)}</span></div>
+      <div class="kg-prop-vals">${items.map(p => htmlValeurFiche(p, g)).join('')}</div>
+    </li>`;
+  };
+  const bloc = (keys, titre) => keys.length
+    ? `<h4 class="kg-fiche-titre">${titre}</h4><ul class="kg-props">${keys.map(ligne).join('')}</ul>` : '';
   return `
-    <div class="kg-identite">
-      <span class="kg-avatar kg-avatar-lg" style="background:${couleurGroupe(typeP)}">${echapper(initiales(g.label))}</span>
-      <h3>${echapper(g.label || g.id)}</h3>
-      <p class="kg-identite-id">${echapper(g.id)}</p>
-      <div class="kg-badges">${types.map(t =>
-        `<span class="kg-badge" style="--kg:${couleurGroupe(t)}">${echapper(t)}</span>`).join('') || '<span class="kg-badge">Entité</span>'}</div>
+    <div class="kg-identite" style="--kg:${couleurGroupe(typeP)}">
+      <span class="kg-avatar kg-avatar-lg">${echapper(initiales(g.label))}</span>
+      <div>
+        <h3>${echapper(g.label || g.id)}</h3>
+        <div class="kg-badges">${types.map(t =>
+          `<span class="kg-badge" style="--kg:${couleurGroupe(t)}">${echapper(t)}</span>`).join('') || '<span class="kg-badge">Entité</span>'}</div>
+      </div>
     </div>
-    <h4 class="kg-fiche-titre">Propriétés</h4>
-    <ul class="kg-props">${props || '<li class="kg-vide-prop">Aucune propriété littérale</li>'}</ul>`;
+    ${bloc(ident, 'Identité')}
+    ${bloc(rels, 'Relations RDF')}
+    ${!ident.length && !rels.length ? '<p class="kg-vide-prop">Aucune propriété</p>' : ''}`;
 }
 
 async function ouvrirGraphe(ident) {
